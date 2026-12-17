@@ -1,0 +1,24 @@
+project_id = "blokkur"
+
+[api]
+port = 54321
+schemas = ["public"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[auth]
+site_url = "http://localhost:5173"
+enable_signup = false
+
+[storage]
+enabled = false
+
+[realtime]
+enabled = false
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]

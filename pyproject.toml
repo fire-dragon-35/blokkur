@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "blokkur"
+version = "0.6.0"
+description = "Insights on reusable code from PyPI, npm and GitHub."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+dependencies = ["httpx>=0.27", "packaging>=23"]
+
+[project.optional-dependencies]
+bigquery = ["google-cloud-bigquery>=3"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/blokkur"]
+
+[project.scripts]
+blokkur = "blokkur.__main__:main"

@@ -1,0 +1,11 @@
+.track,
+.arc {
+  fill: none;
+  stroke-width: 4;
+}
+.track {
+  stroke: var(--color-border);
+}
+.arc {
+  stroke: var(--color-foreground);
+}

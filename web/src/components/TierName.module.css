@@ -1,0 +1,24 @@
+.link {
+  text-decoration: none;
+}
+.link:hover .name {
+  text-decoration: underline;
+}
+.name.t1 {
+  color: var(--tier-1);
+}
+.name.t2 {
+  color: var(--tier-2);
+}
+.name.t3 {
+  color: var(--tier-3);
+}
+.name.t4 {
+  color: var(--tier-4);
+}
+.name.t5 {
+  color: var(--tier-5);
+}
+.name.t6 {
+  color: var(--tier-6);
+}

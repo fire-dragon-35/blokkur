@@ -1,0 +1,35 @@
+import type { Theme } from '@frame/themes';
+
+export const blokkurTheme: Theme = {
+  name: 'blokkur',
+  colors: {
+    background: '#FAFAFA',
+    foreground: '#18181B',
+    surface: '#FFFFFF',
+    surfaceSecondary: '#F4F4F5',
+    border: '#E4E4E7',
+    primary: '#18181B',
+    primaryForeground: '#FAFAFA',
+    danger: '#DC2626',
+    success: '#16A34A',
+    muted: '#71717A',
+  },
+  dark: {
+    background: '#0E0E0E',
+    foreground: '#EDEDED',
+    surface: '#171717',
+    surfaceSecondary: '#1F1F1F',
+    border: '#262626',
+    primary: '#EDEDED',
+    primaryForeground: '#0E0E0E',
+    danger: '#F87171',
+    success: '#4ADE80',
+    muted: '#8A8A8A',
+  },
+  typography: { body: 'Inter, system-ui, sans-serif', heading: 'Inter, system-ui, sans-serif' },
+  radius: { control: '8px', panel: '12px' },
+  space: { panel: '1rem' },
+  control: { height: '2.75rem' },
+  focusRing: '0 0 0 2px var(--color-background), 0 0 0 4px var(--color-foreground)',
+  density: 'comfortable',
+};

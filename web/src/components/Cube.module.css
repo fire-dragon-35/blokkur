@@ -1,0 +1,65 @@
+.cube {
+  flex: none;
+  align-self: center;
+}
+.cube polygon {
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+}
+.logo .top {
+  fill: var(--logo-top);
+  stroke: var(--logo-top);
+}
+.logo .left {
+  fill: var(--logo-left);
+  stroke: var(--logo-left);
+}
+.logo .right {
+  fill: var(--logo-right);
+  stroke: var(--logo-right);
+}
+.t1,
+.t2,
+.t3,
+.t4,
+.t5,
+.t6 {
+  fill: currentColor;
+  stroke: currentColor;
+}
+.t1 .top,
+.t2 .top,
+.t3 .top,
+.t4 .top,
+.t5 .top,
+.t6 .top {
+  fill-opacity: 0.45;
+  stroke-opacity: 0.45;
+}
+.t1 .right,
+.t2 .right,
+.t3 .right,
+.t4 .right,
+.t5 .right,
+.t6 .right {
+  fill-opacity: 0.7;
+  stroke-opacity: 0.7;
+}
+.t1 {
+  color: var(--tier-1);
+}
+.t2 {
+  color: var(--tier-2);
+}
+.t3 {
+  color: var(--tier-3);
+}
+.t4 {
+  color: var(--tier-4);
+}
+.t5 {
+  color: var(--tier-5);
+}
+.t6 {
+  color: var(--tier-6);
+}
