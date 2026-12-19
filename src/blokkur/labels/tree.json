@@ -1,0 +1,2443 @@
+{
+  "areas": [
+    {
+      "name": "testing",
+      "sublabels": [
+        {
+          "name": "testing/test-runner",
+          "definition": "Frameworks that discover and run unit or integration tests, such as pytest, Jest, Vitest or Mocha."
+        },
+        {
+          "name": "testing/pytest-plugins",
+          "definition": "Plugins that change pytest behavior, such as ordering, reruns, timeouts, parallelism or test splitting."
+        },
+        {
+          "name": "testing/runner-plugins",
+          "definition": "Extensions, presets and environments for non-pytest runners such as Jest, Mocha, Karma or Vitest."
+        },
+        {
+          "name": "testing/assertions",
+          "definition": "Assertion libraries, matchers and deep-equality helpers used inside tests."
+        },
+        {
+          "name": "testing/mocking",
+          "definition": "Mocks, stubs, spies and fakes that replace objects, functions or modules in tests."
+        },
+        {
+          "name": "testing/http-mocking",
+          "definition": "Intercepting, faking or recording and replaying HTTP traffic in tests."
+        },
+        {
+          "name": "testing/service-fakes",
+          "definition": "In-memory fakes of databases, filesystems, cloud APIs or SDK clients used in tests."
+        },
+        {
+          "name": "testing/time-mocking",
+          "definition": "Freezing, faking or advancing time and timers in tests."
+        },
+        {
+          "name": "testing/fixtures",
+          "definition": "Reusable fixtures and setup or teardown helpers that prepare test state."
+        },
+        {
+          "name": "testing/fake-data",
+          "definition": "Generating fake or synthetic names, records and datasets for tests."
+        },
+        {
+          "name": "testing/parameterized-tests",
+          "definition": "Data-driven and parameterized generation of test cases."
+        },
+        {
+          "name": "testing/integration-environments",
+          "definition": "Throwaway containers, databases or servers spun up for integration tests."
+        },
+        {
+          "name": "testing/snapshot-testing",
+          "definition": "Comparing output against stored snapshots or golden files."
+        },
+        {
+          "name": "testing/visual-regression",
+          "definition": "Screenshot and image comparison that catches visual UI changes."
+        },
+        {
+          "name": "testing/coverage",
+          "definition": "Measuring, converting and reporting code coverage of test runs."
+        },
+        {
+          "name": "testing/mutation-testing",
+          "definition": "Mutating code to measure how well a test suite catches changes."
+        },
+        {
+          "name": "testing/test-reporting",
+          "definition": "Producing, parsing or publishing test result files such as JUnit XML, TAP or HTML reports."
+        },
+        {
+          "name": "testing/test-management",
+          "definition": "Test case management platforms, flaky-test tracking and test analytics."
+        },
+        {
+          "name": "testing/browser-e2e",
+          "definition": "End-to-end testing of web or mobile apps through real browsers or devices with Playwright, Cypress, Selenium or Appium."
+        },
+        {
+          "name": "testing/component-testing",
+          "definition": "Rendering and testing UI components in isolation, as with Testing Library."
+        },
+        {
+          "name": "testing/dom-emulation",
+          "definition": "Simulated DOM environments such as jsdom or happy-dom for running browser code in Node."
+        },
+        {
+          "name": "testing/api-testing",
+          "definition": "Sending requests to HTTP, GraphQL or gRPC APIs and checking responses."
+        },
+        {
+          "name": "testing/benchmarking",
+          "definition": "Micro-benchmarks and timing of code performance."
+        },
+        {
+          "name": "testing/accessibility-testing",
+          "definition": "Automated checks of rendered UIs for accessibility and WCAG problems."
+        },
+        {
+          "name": "testing/bdd",
+          "definition": "Behavior-driven testing with Gherkin-style specs and step definitions."
+        }
+      ]
+    },
+    {
+      "name": "code-quality",
+      "sublabels": [
+        {
+          "name": "code-quality/linting",
+          "definition": "Linters and lint rule plugins that flag style or correctness problems in source code."
+        },
+        {
+          "name": "code-quality/lint-configs",
+          "definition": "Shareable lint configurations and rule presets for linters like ESLint or Ruff."
+        },
+        {
+          "name": "code-quality/commit-linting",
+          "definition": "Checking commit messages against conventions such as Conventional Commits."
+        },
+        {
+          "name": "code-quality/formatting",
+          "definition": "Formatters that automatically rewrite code or markup into a consistent style."
+        },
+        {
+          "name": "code-quality/static-analysis",
+          "definition": "Deeper bug-finding analysis of code beyond style linting, such as data flow or scope checks."
+        },
+        {
+          "name": "code-quality/dead-code",
+          "definition": "Finding unused code, exports, suppressions or dependencies."
+        },
+        {
+          "name": "code-quality/complexity-metrics",
+          "definition": "Measuring complexity, duplication and other source code health metrics."
+        },
+        {
+          "name": "code-quality/type-checking",
+          "definition": "Static type checkers such as mypy, pyright or tsc wrappers."
+        },
+        {
+          "name": "code-quality/type-stubs",
+          "definition": "Packages that only ship type definitions or stubs for another library."
+        },
+        {
+          "name": "code-quality/spell-checking",
+          "definition": "Spell-check tools and dictionaries for source code and docs."
+        },
+        {
+          "name": "code-quality/git-hooks",
+          "definition": "Pre-commit hooks and running checks on staged files."
+        },
+        {
+          "name": "code-quality/codemods",
+          "definition": "Automated source rewrites, refactors and API migration scripts."
+        },
+        {
+          "name": "code-quality/code-review",
+          "definition": "Automated review of diffs and pull requests for risk, impact or policy violations."
+        },
+        {
+          "name": "code-quality/architecture-enforcement",
+          "definition": "Enforcing module boundaries, dependency rules or API compatibility between versions."
+        }
+      ]
+    },
+    {
+      "name": "devtools",
+      "sublabels": [
+        {
+          "name": "devtools/debugging",
+          "definition": "Interactive debuggers, debug toolbars and runtime inspection of a running process."
+        },
+        {
+          "name": "devtools/profiling",
+          "definition": "CPU, memory and render profiling of programs."
+        },
+        {
+          "name": "devtools/source-maps",
+          "definition": "Generating, parsing and applying source maps to trace code back to its origin."
+        },
+        {
+          "name": "devtools/error-display",
+          "definition": "Pretty error pages, readable stack traces and code frames."
+        },
+        {
+          "name": "devtools/error-classes",
+          "definition": "Custom error types, error serialization and result or option types."
+        },
+        {
+          "name": "devtools/pretty-printing",
+          "definition": "Inspecting and pretty-printing data structures for humans."
+        },
+        {
+          "name": "devtools/ast-parsing",
+          "definition": "Parsing JavaScript, Python or other source code into ASTs or CSTs."
+        },
+        {
+          "name": "devtools/ast-traversal",
+          "definition": "Walking and transforming syntax trees such as estree, unist or Python AST."
+        },
+        {
+          "name": "devtools/code-generation",
+          "definition": "Emitting source code from ASTs, templates or specs, including bytecode generation."
+        },
+        {
+          "name": "devtools/code-intelligence",
+          "definition": "Indexing symbols, call graphs and repo maps to understand a codebase."
+        },
+        {
+          "name": "devtools/language-servers",
+          "definition": "Language servers and editor language services implementing LSP."
+        },
+        {
+          "name": "devtools/code-editor",
+          "definition": "Embeddable code editor components such as Monaco or CodeMirror and their language modes."
+        },
+        {
+          "name": "devtools/syntax-highlighting",
+          "definition": "Lexers, grammars and highlighters that colorize source code for display."
+        },
+        {
+          "name": "devtools/repl",
+          "definition": "Interactive REPLs and remote code interpreters."
+        },
+        {
+          "name": "devtools/language-interop",
+          "definition": "Calling one language from another via FFI, bridges or embedded engines like V8 or Wasm."
+        },
+        {
+          "name": "devtools/environment-detection",
+          "definition": "Detecting runtime, OS, CI, libc, architecture or terminal of the current process."
+        },
+        {
+          "name": "devtools/dependency-injection",
+          "definition": "Dependency injection containers and service locators."
+        },
+        {
+          "name": "devtools/plugin-systems",
+          "definition": "Hooks, plugin loaders and extension registries for building extensible apps."
+        },
+        {
+          "name": "devtools/monkey-patching",
+          "definition": "Decorators, wrappers and runtime patching or instrumentation of existing code."
+        },
+        {
+          "name": "devtools/runtime-type-checking",
+          "definition": "Enforcing type hints, contracts and invariants at runtime."
+        },
+        {
+          "name": "devtools/deprecation",
+          "definition": "Marking APIs as deprecated and emitting deprecation warnings."
+        },
+        {
+          "name": "devtools/notebooks",
+          "definition": "Jupyter kernels, notebook formats, execution, widgets and server extensions."
+        },
+        {
+          "name": "devtools/dev-server",
+          "definition": "Local dev servers with live reload and restart-on-change."
+        },
+        {
+          "name": "devtools/project-scaffolding",
+          "definition": "Templates and generators that create new projects or code skeletons."
+        },
+        {
+          "name": "devtools/git",
+          "definition": "Reading and manipulating git repositories, history, blame and ignore files."
+        },
+        {
+          "name": "devtools/git-hosting-api",
+          "definition": "Clients for GitHub, GitLab, Gitea or Bitbucket APIs for PRs, issues and repos."
+        },
+        {
+          "name": "devtools/utility-belts",
+          "definition": "General-purpose lodash-style helper libraries for functions, objects and arrays."
+        },
+        {
+          "name": "devtools/functional-programming",
+          "definition": "Functional programming helpers such as composition, currying and option types."
+        }
+      ]
+    },
+    {
+      "name": "build",
+      "sublabels": [
+        {
+          "name": "build/bundling",
+          "definition": "Bundlers such as webpack, Rollup, Vite or esbuild and their loaders and plugins."
+        },
+        {
+          "name": "build/transpiling",
+          "definition": "Compiling modern JS/TS syntax to older targets with Babel, SWC or similar, including runtime TS execution."
+        },
+        {
+          "name": "build/minification",
+          "definition": "Minifying JavaScript, CSS or HTML output for production."
+        },
+        {
+          "name": "build/polyfills",
+          "definition": "Shims, ponyfills and backports of newer language, web or stdlib APIs for older runtimes."
+        },
+        {
+          "name": "build/module-resolution",
+          "definition": "Resolving and loading modules, require hooks, package exports and project roots."
+        },
+        {
+          "name": "build/native-binaries",
+          "definition": "Platform-specific prebuilt binaries pulled in by a tool's main package."
+        },
+        {
+          "name": "build/native-extensions",
+          "definition": "Writing and building native addons with N-API, Cython, PyO3 or JNI."
+        },
+        {
+          "name": "build/python-packaging",
+          "definition": "Build backends and tools that build, check and publish Python wheels and sdists."
+        },
+        {
+          "name": "build/package-management",
+          "definition": "Package managers, lockfiles and installing dependencies."
+        },
+        {
+          "name": "build/package-metadata",
+          "definition": "Reading package manifests, registry metadata, file lists and package URLs."
+        },
+        {
+          "name": "build/dependency-updates",
+          "definition": "Checking for outdated dependencies and upgrading them."
+        },
+        {
+          "name": "build/dependency-graph",
+          "definition": "Building and visualizing module or package dependency graphs."
+        },
+        {
+          "name": "build/monorepo",
+          "definition": "Managing multi-package workspaces and orchestrating tasks across them."
+        },
+        {
+          "name": "build/task-runners",
+          "definition": "Make-like build systems, script runners and build caches."
+        },
+        {
+          "name": "build/typescript-config",
+          "definition": "Shared tsconfig bases and checking that published package types resolve correctly."
+        },
+        {
+          "name": "build/versioning",
+          "definition": "Parsing, comparing and bumping semantic version numbers."
+        },
+        {
+          "name": "build/vcs-versioning",
+          "definition": "Deriving package versions from git tags or VCS metadata."
+        },
+        {
+          "name": "build/changelogs",
+          "definition": "Generating changelogs and managing changesets."
+        },
+        {
+          "name": "build/release-automation",
+          "definition": "Automated publishing of releases to registries and GitHub."
+        },
+        {
+          "name": "build/app-distribution",
+          "definition": "Building installers and distributable desktop app packages, signing, notarization and auto-updates."
+        }
+      ]
+    },
+    {
+      "name": "cli",
+      "sublabels": [
+        {
+          "name": "cli/argument-parsing",
+          "definition": "Parsing command-line arguments, flags and subcommands."
+        },
+        {
+          "name": "cli/cli-frameworks",
+          "definition": "Frameworks for building full command-line apps with commands, plugins and config."
+        },
+        {
+          "name": "cli/help-formatting",
+          "definition": "Formatting help and usage output for command-line programs."
+        },
+        {
+          "name": "cli/interactive-prompts",
+          "definition": "Interactive terminal prompts, menus and fuzzy pickers."
+        },
+        {
+          "name": "cli/tui",
+          "definition": "Full-screen text user interfaces and terminal widget toolkits."
+        },
+        {
+          "name": "cli/terminal-styling",
+          "definition": "ANSI colors, gradients, boxes and ASCII art in terminal output."
+        },
+        {
+          "name": "cli/progress-indicators",
+          "definition": "Spinners, progress bars and task lists for long-running work."
+        },
+        {
+          "name": "cli/terminal-tables",
+          "definition": "Rendering tables and aligned columns in the terminal."
+        },
+        {
+          "name": "cli/text-width",
+          "definition": "Measuring, wrapping and stripping ANSI text with wide characters."
+        },
+        {
+          "name": "cli/terminal-detection",
+          "definition": "Detecting TTYs, color support and terminal size."
+        },
+        {
+          "name": "cli/terminal-emulation",
+          "definition": "Pseudoterminals, terminal emulators like xterm.js and multiplexers."
+        }
+      ]
+    },
+    {
+      "name": "system",
+      "sublabels": [
+        {
+          "name": "system/filesystem",
+          "definition": "File and directory operations such as copy, move, delete, temp files and atomic writes."
+        },
+        {
+          "name": "system/paths",
+          "definition": "Path manipulation and platform-specific user, config and cache directories."
+        },
+        {
+          "name": "system/glob-matching",
+          "definition": "Matching file paths with globs, brace expansion and gitignore patterns."
+        },
+        {
+          "name": "system/file-watching",
+          "definition": "Subscribing to filesystem change events."
+        },
+        {
+          "name": "system/virtual-filesystems",
+          "definition": "In-memory or abstract filesystem interfaces over local or remote storage, such as fsspec."
+        },
+        {
+          "name": "system/file-type-detection",
+          "definition": "Detecting file and MIME types from bytes or extensions."
+        },
+        {
+          "name": "system/process-execution",
+          "definition": "Spawning child processes and running shell commands."
+        },
+        {
+          "name": "system/process-management",
+          "definition": "Supervising, daemonizing, signaling and killing processes and handling exit."
+        },
+        {
+          "name": "system/system-info",
+          "definition": "Querying OS, CPU, memory, disk and machine identifiers."
+        },
+        {
+          "name": "system/desktop-automation",
+          "definition": "Controlling mouse, keyboard, windows, screens and virtual displays, including computer-use agents."
+        },
+        {
+          "name": "system/os-bindings",
+          "definition": "Bindings to OS-specific APIs such as Windows, macOS frameworks, X11 or D-Bus."
+        }
+      ]
+    },
+    {
+      "name": "config",
+      "sublabels": [
+        {
+          "name": "config/app-settings",
+          "definition": "Loading layered, typed application settings from files, env vars or config services."
+        },
+        {
+          "name": "config/env-variables",
+          "definition": "Loading .env files and reading or validating environment variables."
+        },
+        {
+          "name": "config/config-discovery",
+          "definition": "Finding and loading tool config files like rc files or package.json fields."
+        },
+        {
+          "name": "config/feature-flags",
+          "definition": "Feature flags, remote config, kill switches and A/B experiments."
+        }
+      ]
+    },
+    {
+      "name": "async",
+      "sublabels": [
+        {
+          "name": "async/promise-utilities",
+          "definition": "Promise and async helpers such as promisify, deferreds and mapping."
+        },
+        {
+          "name": "async/concurrency-limits",
+          "definition": "Limiting how many async tasks run at once with pools and queues."
+        },
+        {
+          "name": "async/locks",
+          "definition": "Mutexes, semaphores, reader-writer locks and distributed locks."
+        },
+        {
+          "name": "async/parallel-workers",
+          "definition": "Process pools, worker threads and web workers for parallel execution."
+        },
+        {
+          "name": "async/async-interop",
+          "definition": "Bridging sync and async code, asyncio helpers and event loop integrations."
+        },
+        {
+          "name": "async/context-propagation",
+          "definition": "Carrying context across async calls."
+        },
+        {
+          "name": "async/timeouts-cancellation",
+          "definition": "Timeouts, abort signals, cancellation and waiting for conditions."
+        },
+        {
+          "name": "async/retry-backoff",
+          "definition": "Retrying failed operations with backoff and polling until done."
+        },
+        {
+          "name": "async/rate-limiting",
+          "definition": "Token buckets and limits on how often calls or requests run."
+        },
+        {
+          "name": "async/debounce-throttle",
+          "definition": "Debouncing, throttling and once-only function wrappers."
+        },
+        {
+          "name": "async/event-emitters",
+          "definition": "Event emitters, signals and in-process pub/sub."
+        },
+        {
+          "name": "async/reactive-streams",
+          "definition": "Observables and reactive stream composition such as RxJS."
+        },
+        {
+          "name": "async/streams",
+          "definition": "Building, piping and transforming Node or web streams."
+        },
+        {
+          "name": "async/iterators",
+          "definition": "Iterator and async iterable helpers."
+        },
+        {
+          "name": "async/state-machines",
+          "definition": "Finite state machines, statecharts and behavior trees."
+        },
+        {
+          "name": "async/task-queues",
+          "definition": "Background job queues and distributed task workers such as Celery or BullMQ."
+        },
+        {
+          "name": "async/cron-expressions",
+          "definition": "Parsing and building cron expressions and recurrence rules."
+        },
+        {
+          "name": "async/job-scheduling",
+          "definition": "In-process schedulers that run jobs at times or intervals."
+        },
+        {
+          "name": "async/durable-workflows",
+          "definition": "Durable execution engines for long-running workflows such as Temporal."
+        }
+      ]
+    },
+    {
+      "name": "messaging",
+      "sublabels": [
+        {
+          "name": "messaging/message-brokers",
+          "definition": "Clients for Kafka, RabbitMQ, NATS, MQTT, SQS or cloud pub/sub."
+        },
+        {
+          "name": "messaging/event-schemas",
+          "definition": "Event envelope formats and schema registries such as CloudEvents."
+        },
+        {
+          "name": "messaging/webhooks",
+          "definition": "Sending, receiving and verifying webhooks."
+        },
+        {
+          "name": "messaging/email-sending",
+          "definition": "Sending transactional email via SMTP or providers."
+        },
+        {
+          "name": "messaging/email-inbox",
+          "definition": "Reading and organizing mailboxes over IMAP, Gmail or Outlook APIs."
+        },
+        {
+          "name": "messaging/email-parsing",
+          "definition": "Parsing MIME messages and .msg or .eml files."
+        },
+        {
+          "name": "messaging/email-validation",
+          "definition": "Validating email addresses, deliverability and DKIM/SPF authentication."
+        },
+        {
+          "name": "messaging/email-templates",
+          "definition": "Building responsive HTML email with MJML, React Email or CSS inlining."
+        },
+        {
+          "name": "messaging/chat-platforms",
+          "definition": "Bots and clients for Slack, Discord, Teams, Telegram, WhatsApp or Matrix."
+        },
+        {
+          "name": "messaging/sms-voice",
+          "definition": "SMS, phone numbers and voice call APIs."
+        },
+        {
+          "name": "messaging/push-notifications",
+          "definition": "Mobile and web push notifications."
+        },
+        {
+          "name": "messaging/multi-channel-notifications",
+          "definition": "Routing alerts across email, SMS, chat and push from one API."
+        }
+      ]
+    },
+    {
+      "name": "data",
+      "sublabels": [
+        {
+          "name": "data/json-parsing",
+          "definition": "Fast, lenient or repairing JSON parsing and stable stringification, including JSON5 and JSONC."
+        },
+        {
+          "name": "data/json-query",
+          "definition": "Querying JSON with JSONPath, JMESPath or JSON Pointer."
+        },
+        {
+          "name": "data/json-patch",
+          "definition": "Diffing, patching and merging JSON documents."
+        },
+        {
+          "name": "data/yaml",
+          "definition": "Reading and writing YAML, including round-trip formatting."
+        },
+        {
+          "name": "data/toml-ini",
+          "definition": "Reading and writing TOML and INI files."
+        },
+        {
+          "name": "data/config-languages",
+          "definition": "Parsing HCL, Jsonnet, HOCON, properties and similar config languages."
+        },
+        {
+          "name": "data/xml",
+          "definition": "Parsing, building, querying and converting XML."
+        },
+        {
+          "name": "data/csv",
+          "definition": "Reading and writing CSV and delimited files."
+        },
+        {
+          "name": "data/binary-serialization",
+          "definition": "Binary formats such as MessagePack, CBOR, protobuf, Avro or BSON."
+        },
+        {
+          "name": "data/object-serialization",
+          "definition": "Converting dataclasses and objects to and from dicts, JSON or pickle-like formats."
+        },
+        {
+          "name": "data/binary-parsing",
+          "definition": "Decoding structured binary formats such as ASN.1, plist, varints or Kaitai specs."
+        },
+        {
+          "name": "data/binary-buffers",
+          "definition": "Manipulating bytes, bit fields and buffers."
+        },
+        {
+          "name": "data/base-encoding",
+          "definition": "Base64, base58, hex and other binary-to-text encodings."
+        },
+        {
+          "name": "data/schema-validation",
+          "definition": "Validating data with schema libraries such as Zod, Pydantic or Yup."
+        },
+        {
+          "name": "data/json-schema",
+          "definition": "JSON Schema validators, $ref resolution and conversion to other schemas."
+        },
+        {
+          "name": "data/schema-codegen",
+          "definition": "Generating types or models from JSON Schema, Avro or protobuf definitions."
+        },
+        {
+          "name": "data/identifier-validation",
+          "definition": "Validating standardized codes such as national IDs, IBANs or check digits."
+        },
+        {
+          "name": "data/object-utilities",
+          "definition": "Deep merge, clone, pick and key transforms on plain objects."
+        },
+        {
+          "name": "data/object-paths",
+          "definition": "Getting and setting nested properties by path expressions."
+        },
+        {
+          "name": "data/deep-equality",
+          "definition": "Deep comparison and structural diffing of objects."
+        },
+        {
+          "name": "data/collection-utilities",
+          "definition": "Array, set and iterable helpers such as chunking, grouping and natural sorting."
+        },
+        {
+          "name": "data/type-predicates",
+          "definition": "Small runtime predicates like is-object or is-plain-object for checking value types."
+        },
+        {
+          "name": "data/data-structures",
+          "definition": "Specialized containers such as tries, heaps, deques, intervals and sorted collections."
+        },
+        {
+          "name": "data/immutable-data",
+          "definition": "Immutable collections and immutable update helpers."
+        },
+        {
+          "name": "data/graphs",
+          "definition": "Graph data structures, DAGs and topological sorting."
+        },
+        {
+          "name": "data/unique-ids",
+          "definition": "Generating UUIDs, ULIDs, nanoids and other unique identifiers."
+        },
+        {
+          "name": "data/checksums",
+          "definition": "Non-cryptographic hashes and checksums such as CRC, xxHash or MurmurHash."
+        },
+        {
+          "name": "data/compression",
+          "definition": "Compression codecs such as gzip, brotli, zstd or LZ4."
+        },
+        {
+          "name": "data/archives",
+          "definition": "Creating and extracting zip, tar, 7z and other archives."
+        },
+        {
+          "name": "data/caching",
+          "definition": "In-memory, LRU, TTL and disk caches and memoization."
+        },
+        {
+          "name": "data/big-numbers",
+          "definition": "Arbitrary-precision integers, decimals and rationals."
+        },
+        {
+          "name": "data/expression-evaluation",
+          "definition": "Safely parsing and evaluating math, rule or policy expressions."
+        },
+        {
+          "name": "data/scientific-formats",
+          "definition": "Domain file formats such as HDF5, NetCDF, DICOM, FITS or GRIB."
+        },
+        {
+          "name": "data/niche-file-formats",
+          "definition": "Readers for other specialized formats such as OLE, RData or instrument files."
+        }
+      ]
+    },
+    {
+      "name": "data-engineering",
+      "sublabels": [
+        {
+          "name": "data-engineering/dataframes",
+          "definition": "Dataframe libraries such as pandas or Polars and in-memory tabular processing."
+        },
+        {
+          "name": "data-engineering/columnar-formats",
+          "definition": "Arrow, Parquet, ORC, Delta and Lance columnar storage."
+        },
+        {
+          "name": "data-engineering/query-engines",
+          "definition": "In-process or distributed SQL engines over files and APIs, such as DuckDB or Trino adapters."
+        },
+        {
+          "name": "data-engineering/big-data-processing",
+          "definition": "Distributed batch processing with Spark, Dask, Ray and lakehouse platforms."
+        },
+        {
+          "name": "data-engineering/pipeline-orchestration",
+          "definition": "DAG orchestrators such as Airflow, Dagster, Prefect or Flyte and their providers."
+        },
+        {
+          "name": "data-engineering/etl-connectors",
+          "definition": "Connectors for extracting and loading data between systems, including CDC and Singer or Airbyte."
+        },
+        {
+          "name": "data-engineering/dbt",
+          "definition": "dbt adapters, packages and semantic-layer tooling."
+        },
+        {
+          "name": "data-engineering/data-quality",
+          "definition": "Validating datasets and dataframes against expectations and profiles."
+        },
+        {
+          "name": "data-engineering/data-catalog-lineage",
+          "definition": "Metadata catalogs, lineage tracking and metastores."
+        }
+      ]
+    },
+    {
+      "name": "database",
+      "sublabels": [
+        {
+          "name": "database/sql-drivers",
+          "definition": "Client drivers for relational databases like Postgres, MySQL or SQL Server."
+        },
+        {
+          "name": "database/connection-pooling",
+          "definition": "Pooling and managing database connections."
+        },
+        {
+          "name": "database/orm",
+          "definition": "Object-relational and object-document mappers."
+        },
+        {
+          "name": "database/orm-dialects",
+          "definition": "Dialects and adapters that plug databases into ORMs such as SQLAlchemy."
+        },
+        {
+          "name": "database/query-builders",
+          "definition": "Building SQL queries programmatically or from templates."
+        },
+        {
+          "name": "database/migrations",
+          "definition": "Schema migrations, schema diffs and migration safety checks."
+        },
+        {
+          "name": "database/sql-parsing",
+          "definition": "Parsing, transpiling and computing lineage for SQL."
+        },
+        {
+          "name": "database/sql-formatting-linting",
+          "definition": "Formatting and linting SQL and detecting query problems like N+1."
+        },
+        {
+          "name": "database/document-stores",
+          "definition": "Clients for MongoDB, Couchbase, DynamoDB and other document stores."
+        },
+        {
+          "name": "database/redis",
+          "definition": "Redis, Valkey and Memcached clients."
+        },
+        {
+          "name": "database/key-value-stores",
+          "definition": "Embedded key-value stores such as LMDB, RocksDB or LevelDB."
+        },
+        {
+          "name": "database/graph-databases",
+          "definition": "Clients for graph databases such as Neo4j."
+        },
+        {
+          "name": "database/embedded-databases",
+          "definition": "In-process databases such as SQLite, DuckDB or PGlite."
+        },
+        {
+          "name": "database/warehouse-clients",
+          "definition": "Clients for BigQuery, Snowflake, ClickHouse, Databricks and similar warehouses."
+        },
+        {
+          "name": "database/full-text-search",
+          "definition": "Search engine clients and indexes such as Elasticsearch, Meilisearch or BM25 libraries."
+        },
+        {
+          "name": "database/vector-databases",
+          "definition": "Vector databases and nearest-neighbor indexes."
+        },
+        {
+          "name": "database/agent-database-access",
+          "definition": "Letting AI agents inspect schemas and run guarded queries."
+        }
+      ]
+    },
+    {
+      "name": "text",
+      "sublabels": [
+        {
+          "name": "text/string-case",
+          "definition": "Converting strings between camel, snake, kebab and other cases."
+        },
+        {
+          "name": "text/inflection",
+          "definition": "Pluralizing, singularizing and inflecting words."
+        },
+        {
+          "name": "text/string-utilities",
+          "definition": "Trimming, padding, indenting, truncating and other small string helpers."
+        },
+        {
+          "name": "text/escaping",
+          "definition": "Escaping strings for regex, shell, SQL or HTML contexts."
+        },
+        {
+          "name": "text/unicode",
+          "definition": "Unicode normalization, graphemes, line breaking and bidi text."
+        },
+        {
+          "name": "text/emoji",
+          "definition": "Looking up, parsing and replacing emoji."
+        },
+        {
+          "name": "text/transliteration",
+          "definition": "Romanizing text and removing accents."
+        },
+        {
+          "name": "text/character-encodings",
+          "definition": "Charset detection, codepages, UTF-8 validation and punycode."
+        },
+        {
+          "name": "text/regex",
+          "definition": "Regular expression engines, builders and analyzers."
+        },
+        {
+          "name": "text/fuzzy-matching",
+          "definition": "Edit distance, phonetic and fuzzy string similarity."
+        },
+        {
+          "name": "text/diffing",
+          "definition": "Computing, applying and merging text diffs and patches."
+        },
+        {
+          "name": "text/templating",
+          "definition": "Template engines such as Jinja, Handlebars or Nunjucks."
+        },
+        {
+          "name": "text/parser-generators",
+          "definition": "Parser combinators and grammar-based generators like PEG, ANTLR or Lark."
+        },
+        {
+          "name": "text/number-formatting",
+          "definition": "Formatting and humanizing numbers, bytes, durations and printf-style strings."
+        },
+        {
+          "name": "text/entity-extraction",
+          "definition": "Pulling URLs, emails, prices, names or addresses out of raw text."
+        },
+        {
+          "name": "text/tokenization",
+          "definition": "Word and sentence tokenizers, segmenters and stopword lists."
+        },
+        {
+          "name": "text/morphology",
+          "definition": "Stemming, lemmatization and morphological analysis."
+        },
+        {
+          "name": "text/nlp-pipelines",
+          "definition": "General NLP toolkits for NER, parsing and tagging, like spaCy."
+        },
+        {
+          "name": "text/text-analytics",
+          "definition": "Keyword extraction, sentiment, readability and word statistics."
+        },
+        {
+          "name": "text/cjk-processing",
+          "definition": "Chinese, Japanese and Korean segmentation and script conversion."
+        },
+        {
+          "name": "text/machine-translation",
+          "definition": "Translating text with translation services or models."
+        },
+        {
+          "name": "text/i18n-messages",
+          "definition": "App message formatting, ICU plurals and translation catalogs such as gettext."
+        },
+        {
+          "name": "text/locale-data",
+          "definition": "Language tags, country, currency and locale reference data."
+        }
+      ]
+    },
+    {
+      "name": "markup",
+      "sublabels": [
+        {
+          "name": "markup/markdown-parsing",
+          "definition": "Parsing and rendering Markdown and CommonMark."
+        },
+        {
+          "name": "markup/markdown-extensions",
+          "definition": "Plugins for remark, markdown-it and other Markdown processors."
+        },
+        {
+          "name": "markup/mdx",
+          "definition": "Compiling and rendering MDX."
+        },
+        {
+          "name": "markup/unified-syntax-trees",
+          "definition": "unified, mdast and hast syntax tree utilities."
+        },
+        {
+          "name": "markup/html-parsing",
+          "definition": "Parsing and querying HTML into DOM trees with selectors."
+        },
+        {
+          "name": "markup/html-generation",
+          "definition": "Building HTML programmatically or with hyperscript-style builders."
+        },
+        {
+          "name": "markup/html-entities",
+          "definition": "Encoding and decoding HTML entities."
+        },
+        {
+          "name": "markup/html-to-markdown",
+          "definition": "Converting HTML or web pages into clean Markdown, including for LLM context."
+        },
+        {
+          "name": "markup/html-sanitization",
+          "definition": "Sanitizing untrusted HTML to prevent XSS."
+        }
+      ]
+    },
+    {
+      "name": "datetime",
+      "sublabels": [
+        {
+          "name": "datetime/date-handling",
+          "definition": "Parsing, formatting and arithmetic on dates and times."
+        },
+        {
+          "name": "datetime/timezones",
+          "definition": "Timezone databases, conversions and coordinate-to-timezone lookup."
+        },
+        {
+          "name": "datetime/durations",
+          "definition": "Parsing, formatting and computing durations and relative times."
+        },
+        {
+          "name": "datetime/calendar-systems",
+          "definition": "Non-Gregorian, lunar, fiscal and market calendars."
+        },
+        {
+          "name": "datetime/icalendar",
+          "definition": "iCalendar and vCard formats and CalDAV or CardDAV access."
+        }
+      ]
+    },
+    {
+      "name": "documents",
+      "sublabels": [
+        {
+          "name": "documents/pdf-generation",
+          "definition": "Creating PDFs from code or HTML."
+        },
+        {
+          "name": "documents/pdf-parsing",
+          "definition": "Extracting text, tables and images from PDFs."
+        },
+        {
+          "name": "documents/pdf-editing",
+          "definition": "Merging, splitting, filling forms and modifying existing PDFs."
+        },
+        {
+          "name": "documents/word-documents",
+          "definition": "Creating, editing and redlining Word and RTF documents."
+        },
+        {
+          "name": "documents/presentations",
+          "definition": "Generating and editing PowerPoint and slide decks."
+        },
+        {
+          "name": "documents/spreadsheets",
+          "definition": "Reading and writing Excel, ODS and Google Sheets files and formulas."
+        },
+        {
+          "name": "documents/document-conversion",
+          "definition": "Converting between formats like DOCX, HTML, Markdown and EPUB, as with Pandoc."
+        },
+        {
+          "name": "documents/document-extraction",
+          "definition": "Turning documents into structured text or chunks for retrieval."
+        },
+        {
+          "name": "documents/ocr",
+          "definition": "Optical character recognition from images and scans."
+        },
+        {
+          "name": "documents/latex",
+          "definition": "Generating and compiling LaTeX documents."
+        },
+        {
+          "name": "documents/documentation-sites",
+          "definition": "Documentation site generators such as Sphinx, MkDocs or Docusaurus and their themes."
+        },
+        {
+          "name": "documents/sphinx-extensions",
+          "definition": "Extensions and plugins for Sphinx or MkDocs documentation."
+        },
+        {
+          "name": "documents/api-reference",
+          "definition": "Generating API reference docs from source code, like TypeDoc or JSDoc."
+        },
+        {
+          "name": "documents/docstrings",
+          "definition": "Parsing, formatting and checking docstrings."
+        },
+        {
+          "name": "documents/diagrams-as-code",
+          "definition": "Rendering diagrams from text with Mermaid, PlantUML or Graphviz."
+        }
+      ]
+    },
+    {
+      "name": "web",
+      "sublabels": [
+        {
+          "name": "web/http-client",
+          "definition": "Making outbound HTTP requests, including fetch implementations and HTTP/2."
+        },
+        {
+          "name": "web/proxy-agents",
+          "definition": "HTTP and SOCKS proxy support for outgoing requests."
+        },
+        {
+          "name": "web/reverse-proxy",
+          "definition": "Proxying, forwarding or intercepting HTTP traffic."
+        },
+        {
+          "name": "web/http-server",
+          "definition": "Low-level HTTP servers and request/response primitives."
+        },
+        {
+          "name": "web/web-framework",
+          "definition": "Server-side web frameworks such as Express, FastAPI or Django."
+        },
+        {
+          "name": "web/wsgi-asgi-servers",
+          "definition": "Python WSGI and ASGI servers and adapters."
+        },
+        {
+          "name": "web/rest-api",
+          "definition": "Building REST APIs with serializers, pagination and filtering."
+        },
+        {
+          "name": "web/middleware",
+          "definition": "Request middleware such as body parsing, compression and error handling."
+        },
+        {
+          "name": "web/request-validation",
+          "definition": "Validating incoming request bodies, params and headers."
+        },
+        {
+          "name": "web/multipart-uploads",
+          "definition": "Parsing multipart forms and handling resumable file uploads."
+        },
+        {
+          "name": "web/http-utilities",
+          "definition": "Parsing headers, MIME types, status codes, ranges and content negotiation."
+        },
+        {
+          "name": "web/http-caching",
+          "definition": "ETags, cache-control and HTTP response caching."
+        },
+        {
+          "name": "web/cookies",
+          "definition": "Parsing, serializing and signing cookies."
+        },
+        {
+          "name": "web/user-agent-parsing",
+          "definition": "Detecting client IP, device, browser or bot from requests."
+        },
+        {
+          "name": "web/url-parsing",
+          "definition": "Parsing, building, normalizing and validating URLs and URI templates."
+        },
+        {
+          "name": "web/query-strings",
+          "definition": "Parsing and stringifying query strings."
+        },
+        {
+          "name": "web/domain-parsing",
+          "definition": "Public suffix lists and splitting domains."
+        },
+        {
+          "name": "web/routing",
+          "definition": "Server-side URL route matching."
+        },
+        {
+          "name": "web/static-files",
+          "definition": "Serving static files and directory listings."
+        },
+        {
+          "name": "web/websockets",
+          "definition": "WebSocket servers and clients."
+        },
+        {
+          "name": "web/server-sent-events",
+          "definition": "SSE and streaming HTTP responses."
+        },
+        {
+          "name": "web/realtime-sync",
+          "definition": "CRDTs and collaborative sync between clients and tabs."
+        },
+        {
+          "name": "web/service-workers-pwa",
+          "definition": "Service workers, offline caching and progressive web apps."
+        },
+        {
+          "name": "web/web-components",
+          "definition": "Creating and wrapping custom elements."
+        },
+        {
+          "name": "web/scraping",
+          "definition": "Crawling sites and extracting structured content from pages."
+        },
+        {
+          "name": "web/web-archives",
+          "definition": "WARC files and Wayback Machine or news archive access."
+        },
+        {
+          "name": "web/web-search",
+          "definition": "Web search engine APIs for apps and agents."
+        },
+        {
+          "name": "web/screenshots",
+          "definition": "Rendering web pages or HTML to images."
+        },
+        {
+          "name": "web/browser-automation",
+          "definition": "Controlling real or headless browsers for scripts and agents, not for testing."
+        },
+        {
+          "name": "web/seo",
+          "definition": "SEO audits, meta tags, structured data and search console data."
+        },
+        {
+          "name": "web/web-performance",
+          "definition": "Measuring page speed and Core Web Vitals."
+        },
+        {
+          "name": "web/cms",
+          "definition": "Headless CMS clients and site builders."
+        },
+        {
+          "name": "web/django-extensions",
+          "definition": "Django apps adding model fields, admin skins and other features."
+        },
+        {
+          "name": "web/django-rest-framework",
+          "definition": "Add-ons for Django REST Framework."
+        },
+        {
+          "name": "web/framework-plugins",
+          "definition": "Plugins for other server frameworks such as FastAPI, Fastify or Express."
+        }
+      ]
+    },
+    {
+      "name": "api",
+      "sublabels": [
+        {
+          "name": "api/openapi-specs",
+          "definition": "Generating, parsing, linting and validating OpenAPI, Swagger or AsyncAPI documents."
+        },
+        {
+          "name": "api/api-docs-ui",
+          "definition": "Rendering interactive API reference pages like Swagger UI or Redoc."
+        },
+        {
+          "name": "api/client-generation",
+          "definition": "Generating typed API clients from specs."
+        },
+        {
+          "name": "api/graphql-server",
+          "definition": "Building and executing GraphQL schemas and servers."
+        },
+        {
+          "name": "api/graphql-client",
+          "definition": "GraphQL clients and data loaders."
+        },
+        {
+          "name": "api/graphql-tooling",
+          "definition": "GraphQL codegen, schema linting and document tools."
+        },
+        {
+          "name": "api/grpc",
+          "definition": "gRPC, Connect and protobuf service tooling."
+        },
+        {
+          "name": "api/json-rpc",
+          "definition": "JSON-RPC, Thrift and other RPC protocols."
+        },
+        {
+          "name": "api/typed-rpc",
+          "definition": "End-to-end typed RPC like tRPC."
+        }
+      ]
+    },
+    {
+      "name": "frontend",
+      "sublabels": [
+        {
+          "name": "frontend/frameworks",
+          "definition": "Core UI frameworks such as React, Vue, Svelte or Angular."
+        },
+        {
+          "name": "frontend/meta-frameworks",
+          "definition": "SSR and full-stack frameworks such as Next, Nuxt, SvelteKit or Astro and their adapters."
+        },
+        {
+          "name": "frontend/component-libraries",
+          "definition": "Complete styled component kits and design-system libraries."
+        },
+        {
+          "name": "frontend/react-components",
+          "definition": "Individual React widgets such as selects, trees and carousels."
+        },
+        {
+          "name": "frontend/headless-primitives",
+          "definition": "Unstyled accessible widget logic and state machines."
+        },
+        {
+          "name": "frontend/positioning-overlays",
+          "definition": "Floating element positioning, popovers, focus traps and dismissable layers."
+        },
+        {
+          "name": "frontend/dom-utilities",
+          "definition": "DOM helpers for scrolling, measurement, observers and events."
+        },
+        {
+          "name": "frontend/react-hooks",
+          "definition": "Reusable React hooks and helpers."
+        },
+        {
+          "name": "frontend/state-management",
+          "definition": "Client state stores, signals and selectors."
+        },
+        {
+          "name": "frontend/forms",
+          "definition": "Form state, schema-driven forms and form validation in UIs."
+        },
+        {
+          "name": "frontend/date-pickers",
+          "definition": "Date, time and calendar picker components."
+        },
+        {
+          "name": "frontend/data-tables",
+          "definition": "Tables and data grids."
+        },
+        {
+          "name": "frontend/virtualized-lists",
+          "definition": "Rendering large lists and grids with virtualization."
+        },
+        {
+          "name": "frontend/drag-and-drop",
+          "definition": "Drag-and-drop, sortable lists and resizable elements."
+        },
+        {
+          "name": "frontend/input-gestures",
+          "definition": "Keyboard shortcuts, gestures and input event handling."
+        },
+        {
+          "name": "frontend/rich-text-editor",
+          "definition": "Rich text and WYSIWYG editor frameworks like ProseMirror, Lexical or Tiptap."
+        },
+        {
+          "name": "frontend/animation",
+          "definition": "UI animation, springs, easing and Lottie."
+        },
+        {
+          "name": "frontend/toasts",
+          "definition": "Toast, snackbar and inline notification UI."
+        },
+        {
+          "name": "frontend/icons",
+          "definition": "Icon sets and icon components."
+        },
+        {
+          "name": "frontend/fonts",
+          "definition": "Self-hosted web fonts and font parsing or subsetting."
+        },
+        {
+          "name": "frontend/color",
+          "definition": "Parsing, converting and manipulating colors and contrast."
+        },
+        {
+          "name": "frontend/design-tokens",
+          "definition": "Design tokens, theming and color schemes."
+        },
+        {
+          "name": "frontend/component-workshop",
+          "definition": "Developing and documenting components in isolation, as with Storybook."
+        },
+        {
+          "name": "frontend/accessibility",
+          "definition": "ARIA helpers, focus management and screen reader support."
+        },
+        {
+          "name": "frontend/client-routing",
+          "definition": "Client-side routing and history."
+        }
+      ]
+    },
+    {
+      "name": "css",
+      "sublabels": [
+        {
+          "name": "css/postcss-plugins",
+          "definition": "PostCSS plugins that transform, polyfill or normalize CSS."
+        },
+        {
+          "name": "css/preprocessors",
+          "definition": "Compiling Sass, Less or Stylus."
+        },
+        {
+          "name": "css/css-in-js",
+          "definition": "Styling components with CSS-in-JS runtimes."
+        },
+        {
+          "name": "css/utility-frameworks",
+          "definition": "Utility-first frameworks like Tailwind and their plugins."
+        },
+        {
+          "name": "css/css-parsing",
+          "definition": "Parsing CSS stylesheets, selectors and values."
+        }
+      ]
+    },
+    {
+      "name": "app",
+      "sublabels": [
+        {
+          "name": "app/react-native",
+          "definition": "React Native modules and tooling."
+        },
+        {
+          "name": "app/expo",
+          "definition": "Expo modules and config plugins."
+        },
+        {
+          "name": "app/mobile-device-apis",
+          "definition": "Native device APIs like camera, file pickers and biometrics."
+        },
+        {
+          "name": "app/mobile-device-automation",
+          "definition": "Controlling Android or iOS devices and simulators for agents or scripts."
+        },
+        {
+          "name": "app/app-store-publishing",
+          "definition": "Submitting builds and managing store listings and screenshots."
+        },
+        {
+          "name": "app/desktop-gui",
+          "definition": "Native or cross-platform desktop GUI toolkits like Qt."
+        },
+        {
+          "name": "app/python-gui",
+          "definition": "Building GUIs from Python."
+        }
+      ]
+    },
+    {
+      "name": "media",
+      "sublabels": [
+        {
+          "name": "media/image-processing",
+          "definition": "Decoding, resizing, cropping and converting images."
+        },
+        {
+          "name": "media/image-metadata",
+          "definition": "Reading and writing EXIF metadata."
+        },
+        {
+          "name": "media/svg",
+          "definition": "Parsing, rendering and optimizing SVG."
+        },
+        {
+          "name": "media/canvas-2d",
+          "definition": "2D canvas drawing."
+        },
+        {
+          "name": "media/video-processing",
+          "definition": "Video editing and transcoding with FFmpeg."
+        },
+        {
+          "name": "media/video-generation",
+          "definition": "Programmatic video creation like Remotion."
+        },
+        {
+          "name": "media/video-players",
+          "definition": "Embedding video players and HLS streaming."
+        },
+        {
+          "name": "media/subtitles",
+          "definition": "Parsing and generating subtitles."
+        },
+        {
+          "name": "media/audio-processing",
+          "definition": "Audio analysis, resampling, effects and separation."
+        },
+        {
+          "name": "media/audio-io",
+          "definition": "Recording and playing audio."
+        },
+        {
+          "name": "media/audio-metadata",
+          "definition": "Reading and writing audio tags."
+        },
+        {
+          "name": "media/midi-music",
+          "definition": "MIDI and music theory."
+        },
+        {
+          "name": "media/speech-to-text",
+          "definition": "Speech recognition, transcription and diarization."
+        },
+        {
+          "name": "media/text-to-speech",
+          "definition": "Synthesizing speech from text."
+        },
+        {
+          "name": "media/barcodes-qr",
+          "definition": "Generating and scanning barcodes and QR codes."
+        },
+        {
+          "name": "media/realtime-media",
+          "definition": "WebRTC real-time audio and video."
+        }
+      ]
+    },
+    {
+      "name": "graphics",
+      "sublabels": [
+        {
+          "name": "graphics/3d-rendering",
+          "definition": "3D scenes with WebGL or three.js."
+        },
+        {
+          "name": "graphics/meshes",
+          "definition": "Loading and processing 3D meshes and point clouds."
+        },
+        {
+          "name": "graphics/cad",
+          "definition": "Parametric CAD modeling and file formats."
+        },
+        {
+          "name": "graphics/2d-geometry",
+          "definition": "Vector paths, triangulation and 2D geometry."
+        },
+        {
+          "name": "graphics/game-engines",
+          "definition": "Game engines and game development tooling."
+        }
+      ]
+    },
+    {
+      "name": "visualization",
+      "sublabels": [
+        {
+          "name": "visualization/charts",
+          "definition": "Charting and plotting libraries."
+        },
+        {
+          "name": "visualization/network-graphs",
+          "definition": "Visualizing networks and graph layouts."
+        },
+        {
+          "name": "visualization/diagram-editors",
+          "definition": "Node editors, flowcharts and whiteboards."
+        },
+        {
+          "name": "visualization/dashboards",
+          "definition": "Quick data apps and dashboards like Streamlit or Dash."
+        }
+      ]
+    },
+    {
+      "name": "geo",
+      "sublabels": [
+        {
+          "name": "geo/geometry-operations",
+          "definition": "Geometry operations, distances and spatial joins."
+        },
+        {
+          "name": "geo/geo-formats",
+          "definition": "GeoJSON, shapefiles, KML and GeoPackage."
+        },
+        {
+          "name": "geo/projections",
+          "definition": "Coordinate reference systems and transforms."
+        },
+        {
+          "name": "geo/spatial-indexes",
+          "definition": "Geohashes, H3 and spatial indexes."
+        },
+        {
+          "name": "geo/geocoding",
+          "definition": "Mapping addresses to coordinates and back."
+        },
+        {
+          "name": "geo/web-maps",
+          "definition": "Interactive maps in apps with Leaflet or MapLibre."
+        },
+        {
+          "name": "geo/map-tiles",
+          "definition": "Vector and raster tiles."
+        },
+        {
+          "name": "geo/earth-observation",
+          "definition": "Satellite imagery and STAC catalogs."
+        },
+        {
+          "name": "geo/routing-travel-time",
+          "definition": "Route planning and travel time."
+        }
+      ]
+    },
+    {
+      "name": "ml",
+      "sublabels": [
+        {
+          "name": "ml/deep-learning",
+          "definition": "Neural network frameworks such as PyTorch or JAX and their extensions."
+        },
+        {
+          "name": "ml/fine-tuning",
+          "definition": "Fine-tuning pretrained models like LLMs with LoRA."
+        },
+        {
+          "name": "ml/distributed-training",
+          "definition": "Scaling training across GPUs and nodes."
+        },
+        {
+          "name": "ml/training-infrastructure",
+          "definition": "Running training jobs on cloud compute."
+        },
+        {
+          "name": "ml/model-serving",
+          "definition": "Serving trained models behind inference servers."
+        },
+        {
+          "name": "ml/model-formats",
+          "definition": "Exporting and converting models with ONNX, TensorRT or Core ML."
+        },
+        {
+          "name": "ml/gpu-kernels",
+          "definition": "Custom GPU kernels and JIT compilers like Triton."
+        },
+        {
+          "name": "ml/gpu-runtimes",
+          "definition": "CUDA libraries and accelerator runtimes."
+        },
+        {
+          "name": "ml/classical-ml",
+          "definition": "Classical ML such as scikit-learn and gradient boosting."
+        },
+        {
+          "name": "ml/time-series-forecasting",
+          "definition": "Forecasting and time series analysis."
+        },
+        {
+          "name": "ml/computer-vision",
+          "definition": "Detection, segmentation and tracking models."
+        },
+        {
+          "name": "ml/reinforcement-learning",
+          "definition": "RL environments and algorithms."
+        },
+        {
+          "name": "ml/experiment-tracking",
+          "definition": "Logging runs, metrics and checkpoints."
+        },
+        {
+          "name": "ml/model-hubs",
+          "definition": "Downloading models from hubs."
+        },
+        {
+          "name": "ml/datasets",
+          "definition": "Loading and sharing ML datasets."
+        },
+        {
+          "name": "ml/evaluation-metrics",
+          "definition": "Computing ML evaluation metrics."
+        }
+      ]
+    },
+    {
+      "name": "ai",
+      "sublabels": [
+        {
+          "name": "ai/llm-clients",
+          "definition": "SDKs that call hosted LLM provider APIs."
+        },
+        {
+          "name": "ai/llm-gateways",
+          "definition": "Routers and gateways spanning many models."
+        },
+        {
+          "name": "ai/llm-frameworks",
+          "definition": "Frameworks for LLM apps and chains like LangChain or LlamaIndex."
+        },
+        {
+          "name": "ai/framework-integrations",
+          "definition": "Provider packages for LangChain and LlamaIndex."
+        },
+        {
+          "name": "ai/agent-frameworks",
+          "definition": "Frameworks for building tool-using AI agents."
+        },
+        {
+          "name": "ai/multi-agent-orchestration",
+          "definition": "Orchestrating teams of agents and delegating to sub-agents."
+        },
+        {
+          "name": "ai/coding-agents",
+          "definition": "AI coding assistants that edit codebases."
+        },
+        {
+          "name": "ai/coding-agent-context",
+          "definition": "Docs, code search and project context for coding agents."
+        },
+        {
+          "name": "ai/agent-coordination",
+          "definition": "Handoffs, shared task boards and conflict avoidance between coding agents."
+        },
+        {
+          "name": "ai/agent-skills",
+          "definition": "Discovering and loading agent skills, prompts and context files."
+        },
+        {
+          "name": "ai/agent-memory",
+          "definition": "Persistent memory and knowledge graphs across agent sessions."
+        },
+        {
+          "name": "ai/rag-pipelines",
+          "definition": "Retrieval-augmented generation and knowledge bases."
+        },
+        {
+          "name": "ai/structured-output",
+          "definition": "Constrained generation and validated structured LLM output."
+        },
+        {
+          "name": "ai/prompt-management",
+          "definition": "Storing, versioning and optimizing prompts."
+        },
+        {
+          "name": "ai/tokenizers",
+          "definition": "Token counting and tokenizers for language models."
+        },
+        {
+          "name": "ai/context-compression",
+          "definition": "Shrinking prompts and context to save tokens."
+        },
+        {
+          "name": "ai/llm-evaluation",
+          "definition": "Evaluating and regression-testing LLM, RAG and agent output."
+        },
+        {
+          "name": "ai/llm-observability",
+          "definition": "Tracing and monitoring LLM calls and agent runs."
+        },
+        {
+          "name": "ai/llm-cost-tracking",
+          "definition": "Tracking token usage, budgets and model pricing."
+        },
+        {
+          "name": "ai/agent-guardrails",
+          "definition": "Policy gates and approvals that restrict agent actions and tool calls."
+        },
+        {
+          "name": "ai/prompt-injection-defense",
+          "definition": "Detecting prompt injection and untrusted content aimed at LLMs."
+        },
+        {
+          "name": "ai/code-sandboxes",
+          "definition": "Isolated VMs or containers for running agent-generated or untrusted code."
+        },
+        {
+          "name": "ai/mcp-servers",
+          "definition": "Building MCP servers and clients."
+        },
+        {
+          "name": "ai/mcp-gateways",
+          "definition": "Proxying, discovering, filtering and auditing MCP tool servers."
+        },
+        {
+          "name": "ai/agent-protocols",
+          "definition": "A2A and other agent communication protocols."
+        },
+        {
+          "name": "ai/agent-supply-chain",
+          "definition": "Vetting skills, packages and MCP servers before an agent installs them."
+        },
+        {
+          "name": "ai/agent-marketplaces",
+          "definition": "Discovering and hiring AI agents."
+        },
+        {
+          "name": "ai/voice-agents",
+          "definition": "Realtime voice and phone agents."
+        },
+        {
+          "name": "ai/chat-ui",
+          "definition": "UI kits for AI chat front ends."
+        },
+        {
+          "name": "ai/media-generation",
+          "definition": "Generating images, video, music or 3D with AI models."
+        }
+      ]
+    },
+    {
+      "name": "science",
+      "sublabels": [
+        {
+          "name": "science/numerical-computing",
+          "definition": "Array computing, linear algebra and FFTs."
+        },
+        {
+          "name": "science/symbolic-math",
+          "definition": "Symbolic algebra and computer algebra."
+        },
+        {
+          "name": "science/statistics",
+          "definition": "Statistical tests, distributions and econometrics."
+        },
+        {
+          "name": "science/bayesian-inference",
+          "definition": "Probabilistic programming and MCMC sampling."
+        },
+        {
+          "name": "science/optimization-solvers",
+          "definition": "Linear, convex and black-box optimization."
+        },
+        {
+          "name": "science/graph-algorithms",
+          "definition": "Network analysis and graph algorithms."
+        },
+        {
+          "name": "science/simulation",
+          "definition": "Physics and engineering simulation."
+        },
+        {
+          "name": "science/quantum-computing",
+          "definition": "Quantum circuit SDKs."
+        },
+        {
+          "name": "science/bioinformatics",
+          "definition": "Genomics, proteins and sequences."
+        },
+        {
+          "name": "science/chemistry",
+          "definition": "Molecules and materials."
+        },
+        {
+          "name": "science/astronomy",
+          "definition": "Astronomical data and calculations."
+        }
+      ]
+    },
+    {
+      "name": "security",
+      "sublabels": [
+        {
+          "name": "security/cryptography",
+          "definition": "Ciphers, signatures, key exchange and crypto primitives."
+        },
+        {
+          "name": "security/cryptographic-hashing",
+          "definition": "SHA, BLAKE and Keccak hashes."
+        },
+        {
+          "name": "security/password-hashing",
+          "definition": "bcrypt, argon2 and scrypt for storing passwords."
+        },
+        {
+          "name": "security/certificates-pki",
+          "definition": "X.509, CA bundles and PKCS."
+        },
+        {
+          "name": "security/tls",
+          "definition": "TLS connections, ACME and inspection."
+        },
+        {
+          "name": "security/request-signing",
+          "definition": "Signing HTTP requests and webhooks."
+        },
+        {
+          "name": "security/secrets-management",
+          "definition": "Vaults, KMS and keyrings."
+        },
+        {
+          "name": "security/secret-scanning",
+          "definition": "Finding leaked keys in code."
+        },
+        {
+          "name": "security/sast",
+          "definition": "Static security analysis of source code and infrastructure files."
+        },
+        {
+          "name": "security/dependency-auditing",
+          "definition": "Checking dependencies for known CVEs."
+        },
+        {
+          "name": "security/malicious-packages",
+          "definition": "Detecting typosquats and malware in packages."
+        },
+        {
+          "name": "security/artifact-signing",
+          "definition": "Sigstore signing and provenance."
+        },
+        {
+          "name": "security/license-compliance",
+          "definition": "Dependency license checks."
+        },
+        {
+          "name": "security/input-sanitization",
+          "definition": "Defending against SSRF, path traversal and CSV injection."
+        },
+        {
+          "name": "security/http-security-headers",
+          "definition": "CSP, HSTS, CORS and security headers."
+        },
+        {
+          "name": "security/web-attack-protection",
+          "definition": "CSRF, ReDoS and similar defenses."
+        },
+        {
+          "name": "security/bot-protection",
+          "definition": "CAPTCHA and bot detection."
+        },
+        {
+          "name": "security/pii-redaction",
+          "definition": "Detecting and redacting personal data."
+        },
+        {
+          "name": "security/threat-intelligence",
+          "definition": "IOCs, reputation lookups and detection rules."
+        },
+        {
+          "name": "security/reverse-engineering",
+          "definition": "Disassembling and analyzing binaries."
+        },
+        {
+          "name": "security/network-recon",
+          "definition": "Port scanning and offensive security tooling."
+        },
+        {
+          "name": "security/audit-trails",
+          "definition": "Tamper-evident logs and signed receipts."
+        },
+        {
+          "name": "security/compliance-frameworks",
+          "definition": "Checks against GDPR, SOC 2 and EU AI Act."
+        }
+      ]
+    },
+    {
+      "name": "auth",
+      "sublabels": [
+        {
+          "name": "auth/oauth-oidc",
+          "definition": "OAuth 2, OpenID Connect and social login."
+        },
+        {
+          "name": "auth/enterprise-auth",
+          "definition": "Kerberos, LDAP, NTLM and PAM."
+        },
+        {
+          "name": "auth/jwt",
+          "definition": "JWT, JWS and JWK tokens."
+        },
+        {
+          "name": "auth/auth-frameworks",
+          "definition": "Login strategies and auth frameworks for web apps."
+        },
+        {
+          "name": "auth/user-management",
+          "definition": "Registration, accounts and lockouts."
+        },
+        {
+          "name": "auth/mfa-otp",
+          "definition": "TOTP/HOTP and two-factor auth."
+        },
+        {
+          "name": "auth/api-keys",
+          "definition": "Issuing and verifying API keys."
+        },
+        {
+          "name": "auth/authorization",
+          "definition": "RBAC, ABAC and permission checks."
+        },
+        {
+          "name": "auth/policy-engines",
+          "definition": "OPA, Cedar and similar policy evaluation."
+        },
+        {
+          "name": "auth/identity-provider-apis",
+          "definition": "Managing users in Okta, Keycloak or Clerk."
+        }
+      ]
+    },
+    {
+      "name": "observability",
+      "sublabels": [
+        {
+          "name": "observability/logging",
+          "definition": "Logging libraries and handlers."
+        },
+        {
+          "name": "observability/log-formatting",
+          "definition": "Pretty-printing logs."
+        },
+        {
+          "name": "observability/log-shipping",
+          "definition": "Sending logs to backends."
+        },
+        {
+          "name": "observability/tracing",
+          "definition": "OpenTelemetry tracing instrumentation and exporters."
+        },
+        {
+          "name": "observability/metrics",
+          "definition": "Prometheus, StatsD and metrics."
+        },
+        {
+          "name": "observability/apm",
+          "definition": "Datadog and New Relic APM agents."
+        },
+        {
+          "name": "observability/error-tracking",
+          "definition": "Sentry-style error and crash reporting."
+        },
+        {
+          "name": "observability/uptime-monitoring",
+          "definition": "Availability checks and status pages."
+        },
+        {
+          "name": "observability/system-monitoring",
+          "definition": "Process, host and GPU resource usage."
+        },
+        {
+          "name": "observability/session-replay",
+          "definition": "Recording user sessions and RUM."
+        },
+        {
+          "name": "observability/product-analytics",
+          "definition": "Tracking user events."
+        },
+        {
+          "name": "observability/web-analytics",
+          "definition": "Page views and tag management."
+        }
+      ]
+    },
+    {
+      "name": "cloud",
+      "sublabels": [
+        {
+          "name": "cloud/aws",
+          "definition": "AWS SDKs, CDK constructs and type stubs."
+        },
+        {
+          "name": "cloud/azure",
+          "definition": "Azure SDKs and management clients."
+        },
+        {
+          "name": "cloud/google-cloud",
+          "definition": "Google Cloud and Google API clients."
+        },
+        {
+          "name": "cloud/other-providers",
+          "definition": "Alibaba, Volcengine, IBM and OpenStack SDKs."
+        },
+        {
+          "name": "cloud/object-storage",
+          "definition": "S3-compatible and blob storage."
+        },
+        {
+          "name": "cloud/serverless-functions",
+          "definition": "Lambda and cloud functions."
+        },
+        {
+          "name": "cloud/edge-runtimes",
+          "definition": "Cloudflare Workers and edge runtimes."
+        },
+        {
+          "name": "cloud/backend-as-a-service",
+          "definition": "Firebase, Supabase and Appwrite."
+        },
+        {
+          "name": "cloud/app-hosting",
+          "definition": "Deploying apps to PaaS or VPS hosts."
+        },
+        {
+          "name": "cloud/static-hosting",
+          "definition": "Publishing static sites."
+        },
+        {
+          "name": "cloud/credentials",
+          "definition": "Resolving cloud credentials."
+        },
+        {
+          "name": "cloud/local-emulation",
+          "definition": "Emulating cloud services locally."
+        }
+      ]
+    },
+    {
+      "name": "devops",
+      "sublabels": [
+        {
+          "name": "devops/infrastructure-as-code",
+          "definition": "Terraform, Pulumi and CloudFormation."
+        },
+        {
+          "name": "devops/configuration-management",
+          "definition": "Ansible and Salt."
+        },
+        {
+          "name": "devops/containers",
+          "definition": "Docker and Podman images."
+        },
+        {
+          "name": "devops/kubernetes",
+          "definition": "Kubernetes clients and Helm."
+        },
+        {
+          "name": "devops/vm-management",
+          "definition": "Managing VMs and hypervisors."
+        },
+        {
+          "name": "devops/ci-cd",
+          "definition": "CI pipelines and GitHub Actions."
+        },
+        {
+          "name": "devops/ssh-remote-execution",
+          "definition": "SSH and WinRM remote commands."
+        },
+        {
+          "name": "devops/server-administration",
+          "definition": "IPMI, hardening and fleets."
+        },
+        {
+          "name": "devops/dns-management",
+          "definition": "Domains, DNS records and redirects."
+        },
+        {
+          "name": "devops/network-device-automation",
+          "definition": "Configuring routers and switches."
+        }
+      ]
+    },
+    {
+      "name": "network",
+      "sublabels": [
+        {
+          "name": "network/ip-addresses",
+          "definition": "IP and CIDR handling."
+        },
+        {
+          "name": "network/ports-sockets",
+          "definition": "Sockets and port checks."
+        },
+        {
+          "name": "network/dns-lookups",
+          "definition": "Resolving DNS records."
+        },
+        {
+          "name": "network/service-discovery",
+          "definition": "mDNS and zeroconf."
+        },
+        {
+          "name": "network/file-transfer",
+          "definition": "FTP, SFTP, WebDAV and TFTP."
+        },
+        {
+          "name": "network/reachability",
+          "definition": "Ping and traceroute."
+        },
+        {
+          "name": "network/protocol-implementations",
+          "definition": "XMPP, SNMP and other protocols."
+        }
+      ]
+    },
+    {
+      "name": "hardware",
+      "sublabels": [
+        {
+          "name": "hardware/serial-usb",
+          "definition": "Serial ports, USB and HID."
+        },
+        {
+          "name": "hardware/bluetooth",
+          "definition": "Bluetooth and BLE."
+        },
+        {
+          "name": "hardware/embedded-firmware",
+          "definition": "Microcontroller firmware tooling and flashing."
+        },
+        {
+          "name": "hardware/industrial-protocols",
+          "definition": "Modbus, OPC-UA, CAN and PLCs."
+        },
+        {
+          "name": "hardware/home-automation",
+          "definition": "Smart home and Zigbee."
+        },
+        {
+          "name": "hardware/robotics",
+          "definition": "Robots and drones."
+        },
+        {
+          "name": "hardware/peripherals",
+          "definition": "Displays and input devices."
+        }
+      ]
+    },
+    {
+      "name": "finance",
+      "sublabels": [
+        {
+          "name": "finance/payments",
+          "definition": "Card payments and checkout."
+        },
+        {
+          "name": "finance/subscription-billing",
+          "definition": "Subscriptions and usage billing."
+        },
+        {
+          "name": "finance/agent-payments",
+          "definition": "x402 and stablecoin pay-per-call agent payments."
+        },
+        {
+          "name": "finance/e-invoicing",
+          "definition": "ZUGFeRD and XRechnung."
+        },
+        {
+          "name": "finance/accounting",
+          "definition": "Accounting and ERP books."
+        },
+        {
+          "name": "finance/tax",
+          "definition": "Tax and VAT rules."
+        },
+        {
+          "name": "finance/banking",
+          "definition": "Bank account data."
+        },
+        {
+          "name": "finance/money-currency",
+          "definition": "Money types and exchange rates."
+        },
+        {
+          "name": "finance/market-data",
+          "definition": "Stock, crypto and prediction-market prices."
+        },
+        {
+          "name": "finance/trading",
+          "definition": "Executing trades."
+        },
+        {
+          "name": "finance/backtesting",
+          "definition": "Backtests and technical indicators."
+        },
+        {
+          "name": "finance/company-filings",
+          "definition": "SEC filings and financial statements."
+        }
+      ]
+    },
+    {
+      "name": "blockchain",
+      "sublabels": [
+        {
+          "name": "blockchain/ethereum-evm",
+          "definition": "EVM clients and ABIs."
+        },
+        {
+          "name": "blockchain/solana",
+          "definition": "Solana SDKs."
+        },
+        {
+          "name": "blockchain/bitcoin",
+          "definition": "Bitcoin and Lightning."
+        },
+        {
+          "name": "blockchain/wallets",
+          "definition": "Wallets, mnemonics and signing."
+        },
+        {
+          "name": "blockchain/smart-contracts",
+          "definition": "Contract development tooling."
+        },
+        {
+          "name": "blockchain/onchain-data",
+          "definition": "Onchain analytics."
+        },
+        {
+          "name": "blockchain/token-risk",
+          "definition": "Scam token and transaction checks."
+        },
+        {
+          "name": "blockchain/defi",
+          "definition": "DeFi protocols and swaps."
+        }
+      ]
+    },
+    {
+      "name": "integrations",
+      "sublabels": [
+        {
+          "name": "integrations/productivity-suites",
+          "definition": "Google Workspace and Microsoft 365."
+        },
+        {
+          "name": "integrations/notes-knowledge",
+          "definition": "Notion and Obsidian."
+        },
+        {
+          "name": "integrations/cloud-drives",
+          "definition": "Drive, OneDrive and Dropbox."
+        },
+        {
+          "name": "integrations/calendar-contacts",
+          "definition": "Calendar and meeting scheduling APIs."
+        },
+        {
+          "name": "integrations/project-management",
+          "definition": "Jira, Linear and issue trackers."
+        },
+        {
+          "name": "integrations/helpdesk-itsm",
+          "definition": "ServiceNow and Zendesk."
+        },
+        {
+          "name": "integrations/crm",
+          "definition": "Salesforce and HubSpot."
+        },
+        {
+          "name": "integrations/lead-enrichment",
+          "definition": "Company and contact lookup."
+        },
+        {
+          "name": "integrations/marketing-automation",
+          "definition": "Campaign platforms."
+        },
+        {
+          "name": "integrations/advertising",
+          "definition": "Ad campaign management."
+        },
+        {
+          "name": "integrations/social-publishing",
+          "definition": "Posting to social networks."
+        },
+        {
+          "name": "integrations/social-data",
+          "definition": "Reading social media data."
+        },
+        {
+          "name": "integrations/ecommerce-platforms",
+          "definition": "Shopify-style stores."
+        },
+        {
+          "name": "integrations/marketplaces",
+          "definition": "Marketplace listings."
+        },
+        {
+          "name": "integrations/enterprise-erp",
+          "definition": "SAP and NetSuite."
+        },
+        {
+          "name": "integrations/education-lms",
+          "definition": "LMS and school platforms."
+        },
+        {
+          "name": "integrations/design-tools",
+          "definition": "Figma and Adobe automation."
+        },
+        {
+          "name": "integrations/booking-reservations",
+          "definition": "Reservations and bookings."
+        }
+      ]
+    },
+    {
+      "name": "data-sources",
+      "sublabels": [
+        {
+          "name": "data-sources/government-open-data",
+          "definition": "Government statistics and open data portals."
+        },
+        {
+          "name": "data-sources/legal-records",
+          "definition": "Laws, courts and regulations."
+        },
+        {
+          "name": "data-sources/company-records",
+          "definition": "Registries, KYB and sanctions."
+        },
+        {
+          "name": "data-sources/research-literature",
+          "definition": "Papers, patents and citations."
+        },
+        {
+          "name": "data-sources/weather-environment",
+          "definition": "Weather and earthquakes."
+        },
+        {
+          "name": "data-sources/sports",
+          "definition": "Scores and odds."
+        },
+        {
+          "name": "data-sources/travel",
+          "definition": "Flights and hotels."
+        },
+        {
+          "name": "data-sources/transit",
+          "definition": "Public transit."
+        },
+        {
+          "name": "data-sources/real-estate",
+          "definition": "Property listings."
+        },
+        {
+          "name": "data-sources/product-prices",
+          "definition": "Shopping price data."
+        },
+        {
+          "name": "data-sources/job-listings",
+          "definition": "Job postings."
+        },
+        {
+          "name": "data-sources/media-metadata",
+          "definition": "Movie, music and book metadata."
+        },
+        {
+          "name": "data-sources/healthcare",
+          "definition": "FHIR and medical codes."
+        },
+        {
+          "name": "data-sources/reference-knowledge",
+          "definition": "Encyclopedias and reference data."
+        }
+      ]
+    }
+  ]
+}

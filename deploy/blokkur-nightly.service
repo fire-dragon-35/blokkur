@@ -1,0 +1,9 @@
+[Unit]
+Description=blokkur nightly refresh
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/repositories/blokkur
+ExecStart=%h/repositories/blokkur/.venv/bin/python -u -m blokkur nightly
+Nice=10
+TimeoutStartSec=infinity

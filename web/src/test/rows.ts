@@ -1,5 +1,10 @@
-import type { Blocks } from '../data/client';
-import type { PackageRow, ServerRow } from '../data/types';
+import {
+  PAGE_SIZE,
+  type BlockHit,
+  type BlocksRepository,
+  type PackageRow,
+  type ServerRow,
+} from '../data/blocks-contract';
 
 const signals = {
   version: '1.0.0',
@@ -10,14 +15,17 @@ const signals = {
   deprecated_reason: null,
   known_vulnerabilities: 0,
   downloads_last_month: null,
+  download_trend: null,
+  vulnerabilities_by_severity: null,
   dependents: null,
-  dependents_direct: null,
+  dependent_repos: null,
   repo: null,
   repo_host: 'github',
   stars: null,
   forks: null,
   open_issues: null,
   archived: false,
+  topics: [],
   last_push: null,
   contributors: null,
   latest_release: null,
@@ -29,6 +37,11 @@ const signals = {
   scorecard_ci_tests: null,
   scorecard_maintained: null,
   rank_score: 0,
+  tier: 1,
+  adoption_score: 0,
+  maintenance_score: 0,
+  quality_score: 0,
+  security_score: 0,
   labels: [],
   integrates_with: [],
   kind: null,
@@ -56,21 +69,53 @@ export const server = (o: Partial<ServerRow> = {}): ServerRow => ({
   packages: [],
   repo_check: 'unknown',
   declared_repos: null,
-  tools: [],
-  tool_count: 0,
-  tool_quality: null,
   hosting: null,
-  official: false,
   env_vars: null,
-  glama_deprecated: false,
-  glama_url: 'https://glama.ai/mcp/servers/acme/search',
   ...o,
 });
 
-export const blocksOf = (packages: PackageRow[], servers: ServerRow[]): Blocks => ({
-  packages: async () => packages,
-  servers: async () => servers,
-  package: async (registry, name) =>
-    packages.find((p) => p.registry === registry && p.name === name) ?? null,
-  server: async (name) => servers.find((s) => s.name === name) ?? null,
+const slice = <T>(all: T[], page: number, size: number) =>
+  all.slice((page - 1) * size, page * size);
+
+export const blocksOf = (
+  packages: PackageRow[],
+  servers: ServerRow[],
+  hits: BlockHit[] = [],
+): BlocksRepository => ({
+  packages: async (page, size = PAGE_SIZE) => ({
+    rows: slice(packages, page, size),
+    total: packages.length,
+  }),
+  servers: async (page, size = PAGE_SIZE) => ({
+    rows: slice(servers, page, size),
+    total: servers.length,
+  }),
+  search: async (_labels, limit) => hits.slice(0, limit),
 });
+
+export const hit = (o: Partial<BlockHit> = {}): BlockHit => ({
+  registry: 'pypi',
+  name: 'httpx',
+  title: null,
+  description: null,
+  labels: [],
+  matched_labels: 1,
+  integrates_with: [],
+  kind: null,
+  rank_score: 80,
+  tier: 3,
+  downloads_last_month: 1_000_000,
+  dependents: null,
+  stars: null,
+  scorecard: 7.5,
+  known_vulnerabilities: 0,
+  last_push: null,
+  hosted: null,
+  download_trend: 0.12,
+  contributors: 40,
+  repo: null,
+  ...o,
+});
+
+export const stated = (text: string) => (_: string, el: Element | null) =>
+  el?.textContent === text && Array.from(el.children).every((c) => c.textContent !== text);

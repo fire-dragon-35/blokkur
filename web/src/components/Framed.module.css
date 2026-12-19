@@ -1,0 +1,33 @@
+.framed {
+  position: relative;
+}
+.framed::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  border-radius: 2px;
+  pointer-events: none;
+}
+.framed th {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+  color: var(--color-muted);
+}
+.fade {
+  min-height: 100vh;
+  animation: fade-in 120ms ease-out;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade {
+    animation: none;
+  }
+}
+.reserve {
+  min-height: 100vh;
+}

@@ -1,0 +1,165 @@
+:root {
+  --font-body: Inter, system-ui, sans-serif;
+  --font-heading: Cinzel, 'Cormorant SC', Georgia, serif;
+  --font-mono: ui-monospace, monospace;
+
+  --text-xs: 0.6875rem;
+  --text-sm: 0.8125rem;
+  --text-md: 0.875rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.25rem;
+  --heading-display: 2.25rem;
+  --heading-display-lg: 3rem;
+  --heading-1: 1.0625rem;
+  --heading-2: 0.875rem;
+  --heading-3: 0.875rem;
+  --heading-weight: 500;
+  --heading-line: 1.15;
+  --heading-display-line: 1.08;
+  --heading-tracking: -0.02em;
+  --body-line: 1.4;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --space-hair: 0.25rem;
+  --space-line: 0.5rem;
+  --space-group: 0.75rem;
+  --space-item: 1rem;
+  --space-section: 1.5rem;
+  --space-page: 2rem;
+  --space-landing: 3rem;
+  --space-gutter: 1rem;
+  --space-panel: 1rem;
+
+  --container-max: 76rem;
+  --nav-height: 3.5rem;
+  --nav-sheet-width: 14rem;
+  --control-height: 2.75rem;
+  --control-padding: 1rem;
+  --cell-padding-block: 0.625rem;
+  --cell-padding-inline: 0.75rem;
+  --badge-padding: 0.375rem;
+  --burger-width: 1.125rem;
+  --burger-thickness: 2px;
+  --burger-gap: 4px;
+  --scroll-margin: 4.5rem;
+  --border-width: 1px;
+  --radius-control: 4px;
+  --radius-panel: 4px;
+  --radius-pill: 999px;
+  --focus-ring: 0 0 0 2px var(--color-background), 0 0 0 4px var(--accent);
+  --transition: 120ms ease-out;
+
+  --color-background: #16100b;
+  --color-foreground: #ede3d1;
+  --color-surface: #21180f;
+  --color-surface-secondary: #2a1f14;
+  --color-border: #4a3722;
+  --color-primary: #ede3d1;
+  --color-primary-foreground: #16100b;
+  --color-danger: #f87171;
+  --color-success: #4ade80;
+  --color-muted: #a8977c;
+  --color-foreground-secondary: var(--color-muted);
+  --color-divider: #2e2216;
+  --accent: #c9a45c;
+
+  --tier-5: #ff8000;
+  --tier-4: #b55cf2;
+  --tier-3: #3d8ef0;
+  --tier-2: #1eff00;
+  --tier-1: #9d9d9d;
+  --up: #4ade80;
+  --down: #f87171;
+  --logo-top: #a8977c;
+  --logo-left: #ede3d1;
+  --logo-right: #c9a45c;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --space-gutter: 1.5rem;
+    --space-page: 2rem;
+    --space-landing: 4rem;
+  }
+}
+
+[data-theme-mode='light'] {
+  --color-background: #f3ebdd;
+  --color-foreground: #2a1e12;
+  --color-surface: #fbf6ec;
+  --color-surface-secondary: #efe5d3;
+  --color-border: #cdb994;
+  --color-primary: #2a1e12;
+  --color-primary-foreground: #f3ebdd;
+  --color-danger: #dc2626;
+  --color-success: #16a34a;
+  --color-muted: #6b5a42;
+  --color-divider: #e2d6bd;
+  --accent: #7a5c14;
+  --tier-5: #b03a0a;
+  --tier-4: #7e22ce;
+  --tier-3: #1d4ed8;
+  --tier-2: #11702f;
+  --tier-1: #75695a;
+  --up: #137a3a;
+  --down: #c41f1f;
+  --logo-top: #6b5a42;
+  --logo-left: #2a1e12;
+  --logo-right: #7a5c14;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[id] {
+  scroll-margin-top: var(--scroll-margin);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  line-height: var(--body-line);
+  font-variant-numeric: tabular-nums;
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+a,
+button {
+  transition:
+    opacity var(--transition),
+    background-color var(--transition);
+}
+@media (prefers-reduced-motion: reduce) {
+  a,
+  button {
+    transition: none;
+  }
+}
+
+html,
+body {
+  overscroll-behavior-y: none;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}

@@ -4,15 +4,19 @@ import styles from './Cube.module.css';
 export interface CubeProps {
   tier?: Tier;
   size?: number;
+  x?: number;
+  y?: number;
 }
 
-export function Cube({ tier, size = 12 }: CubeProps) {
+export function Cube({ tier, size = 12, x, y }: CubeProps) {
   const tone = tier ? styles[`t${tier}`] : styles.logo;
   return (
     <svg
       aria-hidden="true"
       width={size}
       height={size}
+      x={x}
+      y={y}
       viewBox="0 0 24 24"
       className={[styles.cube, tone].join(' ')}
     >

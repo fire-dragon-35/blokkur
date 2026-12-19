@@ -1,0 +1,23 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-section);
+  padding-block: var(--space-page);
+  min-width: 0;
+}
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-line);
+}
+.content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.section {
+  gap: var(--space-section);
+}
+.landing {
+  gap: var(--space-landing);
+}

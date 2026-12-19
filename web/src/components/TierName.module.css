@@ -4,21 +4,37 @@
 .link:hover .name {
   text-decoration: underline;
 }
-.name.t1 {
+.t1 {
   color: var(--tier-1);
 }
-.name.t2 {
+.t2 {
   color: var(--tier-2);
 }
-.name.t3 {
+.t3 {
   color: var(--tier-3);
 }
-.name.t4 {
+.t4 {
   color: var(--tier-4);
 }
-.name.t5 {
+.t5 {
   color: var(--tier-5);
 }
-.name.t6 {
-  color: var(--tier-6);
+.score {
+  display: block;
+}
+.score path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.score .track {
+  stroke: var(--color-muted);
+  opacity: 0.3;
+}
+.score text {
+  fill: currentColor;
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }

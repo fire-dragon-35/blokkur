@@ -1,0 +1,490 @@
+[
+  {
+    "question": "What libraries should I use to write and run automated tests for my project?",
+    "expected": [
+      "pypi:pytest",
+      "npm:jest",
+      "npm:vitest",
+      "npm:mocha"
+    ]
+  },
+  {
+    "question": "How do I mock functions, objects, and HTTP calls in my tests?",
+    "expected": [
+      "npm:sinon",
+      "pypi:pytest-mock",
+      "pypi:responses",
+      "npm:nock"
+    ]
+  },
+  {
+    "question": "How do I automate a headless browser to scrape pages or take screenshots?",
+    "expected": [
+      "npm:puppeteer",
+      "npm:playwright",
+      "pypi:playwright",
+      "pypi:selenium"
+    ]
+  },
+  {
+    "question": "Which library should I use to make HTTP requests to a REST API from my code?",
+    "expected": [
+      "pypi:requests",
+      "pypi:httpx",
+      "npm:axios",
+      "pypi:aiohttp",
+      "npm:got"
+    ]
+  },
+  {
+    "question": "What library should I use to build an HTTP server or web API?",
+    "expected": [
+      "pypi:uvicorn",
+      "npm:express",
+      "npm:fastify"
+    ]
+  },
+  {
+    "question": "What's a good library or framework for building a REST API?",
+    "expected": [
+      "pypi:fastapi",
+      "pypi:flask",
+      "npm:express",
+      "npm:fastify",
+      "npm:koa"
+    ]
+  },
+  {
+    "question": "How do I validate user input and data structures against a schema in my app?",
+    "expected": [
+      "pypi:pydantic",
+      "npm:zod",
+      "npm:joi",
+      "npm:yup",
+      "pypi:marshmallow"
+    ]
+  },
+  {
+    "question": "How do I validate JSON data against a JSON Schema?",
+    "expected": [
+      "npm:ajv",
+      "pypi:jsonschema",
+      "pypi:pydantic"
+    ]
+  },
+  {
+    "question": "Which library should I use to map database tables to objects and query them from my code instead of writing raw SQL?",
+    "expected": [
+      "pypi:sqlalchemy",
+      "npm:prisma",
+      "npm:typeorm",
+      "npm:sequelize"
+    ]
+  },
+  {
+    "question": "How do I connect to and query a PostgreSQL database from my application?",
+    "expected": [
+      "npm:pg",
+      "pypi:psycopg2-binary",
+      "pypi:asyncpg",
+      "pypi:psycopg"
+    ]
+  },
+  {
+    "question": "How do I connect to and query a MySQL database from my application?",
+    "expected": [
+      "npm:mysql2",
+      "pypi:pymysql",
+      "pypi:mysqlclient"
+    ]
+  },
+  {
+    "question": "What's the best library for using a SQLite database from my app?",
+    "expected": [
+      "npm:better-sqlite3",
+      "pypi:sqlalchemy"
+    ]
+  },
+  {
+    "question": "How do I connect to and use Redis from my application for caching and data storage?",
+    "expected": [
+      "pypi:redis",
+      "npm:ioredis",
+      "npm:redis",
+      "npm:bullmq"
+    ]
+  },
+  {
+    "question": "How do I connect to and query a MongoDB database from my app?",
+    "expected": [
+      "pypi:pymongo",
+      "npm:mongoose",
+      "npm:mongodb"
+    ]
+  },
+  {
+    "question": "How do I set up a background job queue to process tasks asynchronously?",
+    "expected": [
+      "npm:bullmq",
+      "npm:bull",
+      "pypi:celery",
+      "pypi:rq"
+    ]
+  },
+  {
+    "question": "How do I publish and consume messages from RabbitMQ in my app?",
+    "expected": [
+      "pypi:pika",
+      "npm:amqplib",
+      "pypi:celery"
+    ]
+  },
+  {
+    "question": "How do I scrape data from websites, including pages that render content with JavaScript?",
+    "expected": [
+      "pypi:beautifulsoup4",
+      "pypi:scrapy",
+      "npm:cheerio",
+      "npm:puppeteer"
+    ]
+  },
+  {
+    "question": "How do I parse and manipulate HTML documents in my code?",
+    "expected": [
+      "pypi:beautifulsoup4",
+      "pypi:lxml",
+      "npm:cheerio",
+      "npm:jsdom"
+    ]
+  },
+  {
+    "question": "How do I parse and generate XML documents in my code?",
+    "expected": [
+      "pypi:lxml",
+      "npm:fast-xml-parser",
+      "npm:xml2js",
+      "pypi:xmltodict"
+    ]
+  },
+  {
+    "question": "How do I generate, read, or extract text from PDF files in my project?",
+    "expected": [
+      "pypi:pypdf",
+      "pypi:pdfplumber",
+      "pypi:pymupdf",
+      "npm:pdf-lib",
+      "npm:pdfjs-dist"
+    ]
+  },
+  {
+    "question": "How do I generate PDF files (like invoices or reports) from my code?",
+    "expected": [
+      "pypi:reportlab",
+      "npm:pdfkit",
+      "pypi:fpdf2"
+    ]
+  },
+  {
+    "question": "How do I read and write Excel spreadsheet files from my code?",
+    "expected": [
+      "pypi:openpyxl",
+      "npm:exceljs",
+      "npm:xlsx"
+    ]
+  },
+  {
+    "question": "How do I create, read, or edit Word .docx documents from code?",
+    "expected": [
+      "pypi:python-docx",
+      "npm:docx"
+    ]
+  },
+  {
+    "question": "How do I read and write CSV files easily in my project?",
+    "expected": [
+      "npm:papaparse",
+      "npm:csv-parser",
+      "pypi:pandas"
+    ]
+  },
+  {
+    "question": "How do I parse and render Markdown to HTML in my project?",
+    "expected": [
+      "npm:marked",
+      "npm:markdown-it",
+      "pypi:markdown"
+    ]
+  },
+  {
+    "question": "How do I read and write YAML files in my project?",
+    "expected": [
+      "pypi:pyyaml",
+      "npm:js-yaml",
+      "npm:yaml"
+    ]
+  },
+  {
+    "question": "How do I read and write TOML config files in my project?",
+    "expected": [
+      "pypi:tomli",
+      "npm:toml"
+    ]
+  },
+  {
+    "question": "How do I add real-time WebSocket communication between my server and clients?",
+    "expected": [
+      "pypi:websockets",
+      "npm:ws",
+      "npm:socket.io",
+      "pypi:python-socketio"
+    ]
+  },
+  {
+    "question": "How do I add translations and multi-language support to my app?",
+    "expected": [
+      "npm:i18next",
+      "npm:react-i18next",
+      "pypi:babel"
+    ]
+  },
+  {
+    "question": "What tool should I use to lint my code and catch style issues and bugs?",
+    "expected": [
+      "npm:eslint",
+      "pypi:ruff",
+      "pypi:flake8",
+      "pypi:pylint"
+    ]
+  },
+  {
+    "question": "How do I automatically format my code so the style stays consistent across the project?",
+    "expected": [
+      "npm:prettier",
+      "pypi:black",
+      "pypi:ruff",
+      "pypi:isort"
+    ]
+  },
+  {
+    "question": "What library should I use to add structured logging to my application?",
+    "expected": [
+      "pypi:loguru",
+      "npm:winston",
+      "npm:pino"
+    ]
+  },
+  {
+    "question": "How do I automatically retry failed operations like flaky network calls with exponential backoff?",
+    "expected": [
+      "pypi:tenacity",
+      "npm:p-retry"
+    ]
+  },
+  {
+    "question": "How do I add rate limiting to my API or throttle outgoing requests?",
+    "expected": [
+      "npm:express-rate-limit",
+      "pypi:flask-limiter",
+      "pypi:limits",
+      "npm:bottleneck"
+    ]
+  },
+  {
+    "question": "How do I add caching to my app to speed up expensive function calls and API responses?",
+    "expected": [
+      "pypi:cachetools",
+      "npm:lru-cache",
+      "npm:node-cache"
+    ]
+  },
+  {
+    "question": "What library should I use to build a command-line tool with argument parsing, subcommands, and help output?",
+    "expected": [
+      "pypi:click",
+      "pypi:typer",
+      "npm:commander",
+      "npm:yargs"
+    ]
+  },
+  {
+    "question": "How do I build nice colored terminal output and interactive command-line interfaces?",
+    "expected": [
+      "pypi:rich",
+      "npm:chalk",
+      "npm:ora"
+    ]
+  },
+  {
+    "question": "How do I find files matching wildcard patterns like **/*.js in my project?",
+    "expected": [
+      "npm:glob",
+      "npm:fast-glob",
+      "npm:minimatch"
+    ]
+  },
+  {
+    "question": "How do I load and validate environment variables and .env files in my app?",
+    "expected": [
+      "pypi:python-dotenv",
+      "npm:dotenv"
+    ]
+  },
+  {
+    "question": "How do I parse, format, and do time zone math with dates and times?",
+    "expected": [
+      "pypi:python-dateutil",
+      "pypi:arrow",
+      "pypi:pendulum",
+      "npm:luxon",
+      "npm:dayjs"
+    ]
+  },
+  {
+    "question": "How do I create and verify JSON Web Tokens for authentication in my app?",
+    "expected": [
+      "pypi:pyjwt",
+      "npm:jsonwebtoken",
+      "pypi:authlib"
+    ]
+  },
+  {
+    "question": "How do I add OAuth2 login and token handling to my app?",
+    "expected": [
+      "pypi:authlib",
+      "pypi:oauthlib",
+      "npm:passport"
+    ]
+  },
+  {
+    "question": "How do I resize, crop, and convert images in my code?",
+    "expected": [
+      "pypi:pillow",
+      "npm:sharp",
+      "npm:jimp"
+    ]
+  },
+  {
+    "question": "What library should I use to make charts and plots of my data?",
+    "expected": [
+      "npm:d3",
+      "pypi:matplotlib",
+      "pypi:plotly",
+      "npm:chart.js"
+    ]
+  },
+  {
+    "question": "What library should I use to load, filter, and aggregate tabular data in a dataframe?",
+    "expected": [
+      "pypi:pandas",
+      "pypi:polars"
+    ]
+  },
+  {
+    "question": "Which libraries should I use to train and evaluate machine learning models in Python?",
+    "expected": [
+      "pypi:scikit-learn",
+      "pypi:tensorflow",
+      "pypi:torch"
+    ]
+  },
+  {
+    "question": "Which library should I use to build and train deep neural networks?",
+    "expected": [
+      "pypi:torch",
+      "pypi:tensorflow",
+      "pypi:transformers"
+    ]
+  },
+  {
+    "question": "What library should I use to do natural language processing like tokenizing, tagging, and extracting entities from text?",
+    "expected": [
+      "pypi:spacy",
+      "pypi:nltk",
+      "pypi:transformers"
+    ]
+  },
+  {
+    "question": "How do I call large language models like GPT or Claude from my code?",
+    "expected": [
+      "pypi:openai",
+      "pypi:anthropic",
+      "pypi:langchain",
+      "npm:openai",
+      "npm:langchain"
+    ]
+  },
+  {
+    "question": "How do I build a gRPC client and server for my service?",
+    "expected": [
+      "pypi:grpcio",
+      "npm:@grpc/grpc-js"
+    ]
+  },
+  {
+    "question": "How do I build a GraphQL API server and query it from a client?",
+    "expected": [
+      "npm:graphql",
+      "pypi:graphene",
+      "npm:@apollo/server"
+    ]
+  },
+  {
+    "question": "How do I serialize and deserialize Protocol Buffers messages in my app?",
+    "expected": [
+      "pypi:protobuf",
+      "npm:protobufjs"
+    ]
+  },
+  {
+    "question": "How do I control Docker containers and images from my code, e.g. to start containers, build images, or spin up throwaway containers for tests?",
+    "expected": [
+      "pypi:docker",
+      "npm:dockerode"
+    ]
+  },
+  {
+    "question": "How do I interact with a Kubernetes cluster programmatically, e.g. list pods and create deployments from my code?",
+    "expected": [
+      "pypi:kubernetes",
+      "npm:@kubernetes/client-node"
+    ]
+  },
+  {
+    "question": "How do I interact with AWS services like S3, DynamoDB, and Lambda from my code?",
+    "expected": [
+      "pypi:boto3",
+      "npm:@aws-sdk/client-s3"
+    ]
+  },
+  {
+    "question": "How do I add OpenTelemetry tracing and metrics to my application?",
+    "expected": [
+      "pypi:opentelemetry-api",
+      "npm:@opentelemetry/api"
+    ]
+  },
+  {
+    "question": "How do I add metrics, tracing, and error monitoring to my application in production?",
+    "expected": [
+      "pypi:prometheus-client",
+      "npm:prom-client"
+    ]
+  },
+  {
+    "question": "What tool should I use to bundle and build my JavaScript/TypeScript project for production?",
+    "expected": [
+      "npm:vite",
+      "npm:webpack",
+      "npm:rollup",
+      "npm:esbuild"
+    ]
+  },
+  {
+    "question": "What library should I use to manage global state in my React app?",
+    "expected": [
+      "npm:redux",
+      "npm:zustand",
+      "npm:mobx"
+    ]
+  }
+]

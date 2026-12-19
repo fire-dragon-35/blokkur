@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ago, count, decimal, latest, percent, score, tier } from './format';
+import { ago, change, count, decimal, latest, percent, score, tier } from './format';
 
 describe('format', () => {
   it('writes counts as DESIGN.md says', () => {
@@ -12,7 +12,7 @@ describe('format', () => {
   });
 
   it('writes scores, decimals and percentages', () => {
-    expect(score(86.4)).toBe('86');
+    expect(score(86.9)).toBe('86');
     expect(decimal(7.1)).toBe('7.10');
     expect(percent(0.94)).toBe('94.00%');
     expect(percent(null)).toBe('—');
@@ -28,12 +28,15 @@ describe('format', () => {
     expect(ago(null, now)).toBe('—');
   });
 
-  it('maps scores to tiers', () => {
-    expect([95, 87, 80, 70, 60, 59].map(tier)).toEqual([6, 5, 4, 3, 2, 1]);
+  it('reads tiers', () => {
+    expect([5, 4, 3, 2, 1, null].map(tier)).toEqual([5, 4, 3, 2, 1, 1]);
   });
 
   it('finds the latest update', () => {
     expect(latest([{ updated_at: '2026-12-01' }, { updated_at: '2026-12-16' }])).toBe('2026-12-16');
     expect(latest([])).toBeNull();
+    expect(change(0.12)).toBe('▲ 12.00%');
+    expect(change(-0.032)).toBe('▼ 3.20%');
+    expect(change(0)).toBe('0.00%');
   });
 });

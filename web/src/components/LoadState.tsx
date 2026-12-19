@@ -1,7 +1,7 @@
-import { Panel } from '@frame/core';
-import { Text } from '@frame/ui';
+import { Panel, Text } from '../ui';
 import type { ReactNode } from 'react';
-import type { Load } from '../data/useLoad';
+import styles from './Framed.module.css';
+import type { Load } from '../data/use-load';
 
 export interface LoadStateProps<T> {
   state: Load<T>;
@@ -13,7 +13,7 @@ export interface LoadStateProps<T> {
 export function LoadState<T>({ state, empty, emptyText, children }: LoadStateProps<T>) {
   if (state.status === 'loading')
     return (
-      <Panel>
+      <Panel className={`${styles.framed} ${styles.reserve}`}>
         <Text tone="secondary" role="status">
           Loading…
         </Text>
@@ -21,13 +21,13 @@ export function LoadState<T>({ state, empty, emptyText, children }: LoadStatePro
     );
   if (state.status === 'error')
     return (
-      <Panel>
+      <Panel className={styles.framed}>
         <Text role="alert">Could not load the data: {state.message}</Text>
       </Panel>
     );
   if (empty?.(state.data))
     return (
-      <Panel>
+      <Panel className={styles.framed}>
         <Text tone="secondary">{emptyText ?? 'Nothing here yet.'}</Text>
       </Panel>
     );

@@ -8,21 +8,9 @@ importers:
 
   .:
     dependencies:
-      '@frame/core':
-        specifier: file:../../frame/packages/core
-        version: file:../../frame/packages/core(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@frame/site':
-        specifier: file:../../frame/packages/site
-        version: file:../../frame/packages/site(@frame/core@file:../../frame/packages/core(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@frame/ui@file:../../frame/packages/ui(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@frame/supabase':
-        specifier: file:../../frame/packages/supabase
-        version: file:../../frame/packages/supabase(@frame/core@file:../../frame/packages/core(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@frame/ui@file:../../frame/packages/ui(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@frame/themes':
-        specifier: file:../../frame/packages/themes
-        version: file:../../frame/packages/themes(react@19.3.1)
-      '@frame/ui':
-        specifier: file:../../frame/packages/ui
-        version: file:../../frame/packages/ui(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@fontsource/cinzel':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@supabase/supabase-js':
         specifier: ^2.47.0
         version: 2.120.1
@@ -72,6 +60,9 @@ importers:
       prettier:
         specifier: ^3.4.0
         version: 3.10.3
+      supabase:
+        specifier: ^3.7.0
+        version: 3.7.0
       typescript:
         specifier: ^5.7.0
         version: 5.9.3
@@ -540,39 +531,8 @@ packages:
     resolution: {integrity: sha512-43/qtrDUokr7LJqoF2c3+RInu/t4zfrpYdoSDfYyhg52rwLV6TnOvdG4fXm7IkSB3wErkcmJS9iEhjVtOSEjjA==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
-  '@frame/core@file:../../frame/packages/core':
-    resolution: {directory: ../../frame/packages/core, type: directory}
-    peerDependencies:
-      react: ^18.3.0 || ^19.0.0
-      react-dom: ^18.3.0 || ^19.0.0
-
-  '@frame/site@file:../../frame/packages/site':
-    resolution: {directory: ../../frame/packages/site, type: directory}
-    peerDependencies:
-      '@frame/core': '*'
-      '@frame/ui': '*'
-      react: ^18.3.0 || ^19.0.0
-      react-dom: ^18.3.0 || ^19.0.0
-
-  '@frame/supabase@file:../../frame/packages/supabase':
-    resolution: {directory: ../../frame/packages/supabase, type: directory}
-    hasBin: true
-    peerDependencies:
-      '@frame/core': '*'
-      '@frame/ui': '*'
-      react: ^18.3.0 || ^19.0.0
-      react-dom: ^18.3.0 || ^19.0.0
-
-  '@frame/themes@file:../../frame/packages/themes':
-    resolution: {directory: ../../frame/packages/themes, type: directory}
-    peerDependencies:
-      react: ^18.3.0 || ^19.0.0
-
-  '@frame/ui@file:../../frame/packages/ui':
-    resolution: {directory: ../../frame/packages/ui, type: directory}
-    peerDependencies:
-      react: ^18.3.0 || ^19.0.0
-      react-dom: ^18.3.0 || ^19.0.0
+  '@fontsource/cinzel@5.3.1':
+    resolution: {integrity: sha512-ufbWVewK5gDCQ2PFu4JX2jQ6IQxXyyLfcLBTHew8DXnF20/sXwewVK/mE1awA4/c03zKSJk5L/YxwEwcBRXmzg==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -749,6 +709,46 @@ packages:
   '@supabase/auth-js@2.120.1':
     resolution: {integrity: sha512-2JxJ/DYBORUZIJEaYjjsMqQ9Z8lwD0sok/r9ytrbr6LQ4P2KwQ7mwFYaBrFzX5hdxNu3Lj6ifBNg3ZhfIej/oQ==}
     engines: {node: '>=22.0.0'}
+
+  '@supabase/cli-darwin-arm64@3.7.0':
+    resolution: {integrity: sha512-uAwr40Op8kSeyNGWTHjfWJhBQhvTXmMnprSMuXFhUFuanxbp7mOY/Fvd4zvQP8lrBOPOfEUHKrYX/8Yf3GI7Mw==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@supabase/cli-darwin-x64@3.7.0':
+    resolution: {integrity: sha512-vKx5iKVAANmbc5fx6MityVsHd954cMg0RTTgelEuY9u6jSfW2J8AfPL8PK7EcJ7ImmkcSEusUdcjY5JySyhVxg==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@supabase/cli-linux-arm64-musl@3.7.0':
+    resolution: {integrity: sha512-SNytu6AROjviLFip/j/u7roFRVcwrgOYWPjl/9jyQ/xqZJOD0eshsYZfM4ua5ZE4QMPc+AAb3/hmxmTe2zdz+w==}
+    cpu: [arm64]
+    os: [linux]
+
+  '@supabase/cli-linux-arm64@3.7.0':
+    resolution: {integrity: sha512-REBo5XEveNbu9Z2ZR7Uv5eYrTq5oU2QPOIAlfvnrdld1ZOYH+ncsBiEvtrvvnIgtBJnznzzYa2thc4rJKFyWNQ==}
+    cpu: [arm64]
+    os: [linux]
+
+  '@supabase/cli-linux-x64-musl@3.7.0':
+    resolution: {integrity: sha512-13a67lG59/0+yreBo2+AINbXTnpMiyiV0lPCFH7o1bgN6QkrPkRFFaAmJZGk2gCVgnZ1v7weYhsD3y06Olo5Fw==}
+    cpu: [x64]
+    os: [linux]
+
+  '@supabase/cli-linux-x64@3.7.0':
+    resolution: {integrity: sha512-E1TlCcdjqyqdF4PFDQXKrfIat9TG/0/d+D7MYmiZE/AcmbiVr8cA8dTcTyNwMBQ8iZVcc30MqQLPqfqmFPAc/Q==}
+    cpu: [x64]
+    os: [linux]
+
+  '@supabase/cli-windows-arm64@3.7.0':
+    resolution: {integrity: sha512-dnA1m5PFvPlckkavkAdXdydHC3Zg9j9IDKki6AeoQsGzWeh8vhnNIwb/yov4w9dIF6ox7WxW+jzPqaRlIi5S/g==}
+    cpu: [arm64]
+    os: [win32]
+
+  '@supabase/cli-windows-x64@3.7.0':
+    resolution: {integrity: sha512-HAUJ0l5P071D7HbcqkjDkOiKFqDrclfEA5gXPSEehDgRvB85CVScq6NqsgiAytsU9Tqjx8BZeIMdHP63IepUAQ==}
+    cpu: [x64]
+    os: [win32]
 
   '@supabase/functions-js@2.120.1':
     resolution: {integrity: sha512-2kbHzFA9u3ej7ftMuwgUwF2vpvS9cv7TbkCOyg2wc9YV5GBNK1+TEgJLUBEYzG5ngK2eDrvCLw1t7JqeamTJTA==}
@@ -1931,6 +1931,10 @@ packages:
     resolution: {integrity: sha512-6fPc+R4ihwqP6N/aIv2f1gMH8lOVtWQHoqC4yK6oSDVVocumAsfCqjkXnqiYMhmMwS/mEHLp7Vehlt3ql6lEig==}
     engines: {node: '>=8'}
 
+  supabase@3.7.0:
+    resolution: {integrity: sha512-ozBS1J5jt6u3y6FnH49hTyXdtZanz/D22bDBBWlnix9MpUM2RHEcgS3xWEMvJYhh8PF5k2LdbJuN/9QqnoQt/g==}
+    hasBin: true
+
   supports-color@7.2.0:
     resolution: {integrity: sha512-qpCAvRl9stuOHveKsn7HncJRvv501qIacKzQlO/+Lwxc9+0q2wLyv4Dfvt80/DPn2pqOBsJdDiogXGR9+OvwRw==}
     engines: {node: '>=8'}
@@ -2209,9 +2213,6 @@ packages:
   yocto-queue@0.1.0:
     resolution: {integrity: sha512-rVksvsnNCdJ/ohGc6xgPwyN8eheCxsiLM8mxuE/t/mOVqJewPuO1miLpTHQiRgTKCLexL4MeAFVagts7HmNZ2Q==}
     engines: {node: '>=10'}
-
-  zod@3.25.76:
-    resolution: {integrity: sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==}
 
 snapshots:
 
@@ -2552,37 +2553,7 @@ snapshots:
       '@eslint/core': 0.17.0
       levn: 0.4.1
 
-  '@frame/core@file:../../frame/packages/core(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
-    dependencies:
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
-
-  '@frame/site@file:../../frame/packages/site(@frame/core@file:../../frame/packages/core(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@frame/ui@file:../../frame/packages/ui(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
-    dependencies:
-      '@frame/core': file:../../frame/packages/core(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@frame/ui': file:../../frame/packages/ui(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
-
-  '@frame/supabase@file:../../frame/packages/supabase(@frame/core@file:../../frame/packages/core(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@frame/ui@file:../../frame/packages/ui(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
-    dependencies:
-      '@frame/core': file:../../frame/packages/core(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@frame/ui': file:../../frame/packages/ui(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@supabase/supabase-js': 2.120.1
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
-    transitivePeerDependencies:
-      - '@opentelemetry/api'
-
-  '@frame/themes@file:../../frame/packages/themes(react@19.3.1)':
-    dependencies:
-      react: 19.3.1
-      zod: 3.25.76
-
-  '@frame/ui@file:../../frame/packages/ui(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
-    dependencies:
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
+  '@fontsource/cinzel@5.3.1': {}
 
   '@humanfs/core@0.19.2':
     dependencies:
@@ -2704,6 +2675,30 @@ snapshots:
   '@supabase/auth-js@2.120.1':
     dependencies:
       tslib: 2.8.1
+
+  '@supabase/cli-darwin-arm64@3.7.0':
+    optional: true
+
+  '@supabase/cli-darwin-x64@3.7.0':
+    optional: true
+
+  '@supabase/cli-linux-arm64-musl@3.7.0':
+    optional: true
+
+  '@supabase/cli-linux-arm64@3.7.0':
+    optional: true
+
+  '@supabase/cli-linux-x64-musl@3.7.0':
+    optional: true
+
+  '@supabase/cli-linux-x64@3.7.0':
+    optional: true
+
+  '@supabase/cli-windows-arm64@3.7.0':
+    optional: true
+
+  '@supabase/cli-windows-x64@3.7.0':
+    optional: true
 
   '@supabase/functions-js@2.120.1':
     dependencies:
@@ -4139,6 +4134,17 @@ snapshots:
 
   strip-json-comments@3.1.1: {}
 
+  supabase@3.7.0:
+    optionalDependencies:
+      '@supabase/cli-darwin-arm64': 3.7.0
+      '@supabase/cli-darwin-x64': 3.7.0
+      '@supabase/cli-linux-arm64': 3.7.0
+      '@supabase/cli-linux-arm64-musl': 3.7.0
+      '@supabase/cli-linux-x64': 3.7.0
+      '@supabase/cli-linux-x64-musl': 3.7.0
+      '@supabase/cli-windows-arm64': 3.7.0
+      '@supabase/cli-windows-x64': 3.7.0
+
   supports-color@7.2.0:
     dependencies:
       has-flag: 4.0.0
@@ -4403,5 +4409,3 @@ snapshots:
   yallist@3.1.1: {}
 
   yocto-queue@0.1.0: {}
-
-  zod@3.25.76: {}

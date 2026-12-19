@@ -19,7 +19,7 @@ export default tseslint.config(
         'error',
         {
           selector: "JSXAttribute[name.name='style']",
-          message: 'No inline styles in app code. Use frame components, a CSS Module and tokens.',
+          message: 'No inline styles in app code. Use ui components, a CSS Module and tokens.',
         },
       ],
     },

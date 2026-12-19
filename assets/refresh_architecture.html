@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>blokkur: refresh architecture</title>
+<style>
+  :root { --bg:#faf7f2; --fg:#2b2520; --muted:#7a6f64; --line:#e3dacd; --accent:#c2652a; --card:#fff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.55 system-ui, sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 48px 24px 96px; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 40px 0 12px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  p.sub { color: var(--muted); margin: 0 0 24px; }
+  code { font: 13px ui-monospace, monospace; background: #f1ebe2; padding: 1px 5px; border-radius: 4px; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .card h3 { margin: 0 0 6px; font-size: 15px; }
+  .card .when { color: var(--accent); font: 13px ui-monospace, monospace; }
+  .card ul { margin: 8px 0 0; padding-left: 18px; }
+  svg { width: 100%; height: auto; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+  svg text { font: 13px system-ui, sans-serif; fill: var(--fg); }
+  svg .m { fill: var(--muted); font-size: 11px; }
+  svg rect { fill: #fff; stroke: var(--fg); stroke-width: 1.2; rx: 6; }
+  svg rect.az { fill: #eef4fb; stroke: #3a6ea5; }
+  svg rect.db { fill: #eef7ef; stroke: #3d8a4c; }
+  svg rect.ext { fill: #f7f3ec; stroke: var(--muted); stroke-dasharray: 4 3; }
+  svg line, svg path { stroke: var(--fg); stroke-width: 1.2; fill: none; marker-end: url(#a); }
+  ol li, ul li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Refresh architecture</h1>
+  <p class="sub">How blokkur keeps 25k+ blocks fresh in Azure, split by how often each signal changes. Design draft, 19 Dec 2026.</p>
+
+  <h2>Principle</h2>
+  <p>Refresh each signal as often as it actually changes, and in bulk where the API allows it. Cheap bulk signals (last commit, stars, downloads, advisories) run daily for every row. Expensive per-package calls (versions, metadata, dependencies) run only for packages that changed, as reported by the registries' change feeds. Slow-moving signals (Scorecard, labels, top-N discovery) run weekly. Supabase stays the single store.</p>
+
+  <h2>Overview</h2>
+  <svg viewBox="0 0 900 430" role="img" aria-label="Architecture diagram">
+    <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b2520" stroke="none"/></marker></defs>
+    <rect class="ext" x="20" y="20" width="200" height="140"/>
+    <text x="35" y="45">Sources</text>
+    <text class="m" x="35" y="68">npm _changes, PyPI serial, crates index</text>
+    <text class="m" x="35" y="88">GitHub GraphQL (100 repos/query)</text>
+    <text class="m" x="35" y="108">npm bulk downloads, pypistats</text>
+    <text class="m" x="35" y="128">osv.dev querybatch, deps.dev</text>
+    <text class="m" x="35" y="148">MCP Registry, Anthropic Batches</text>
+
+    <rect class="az" x="270" y="20" width="400" height="300"/>
+    <text x="285" y="45">Azure Container Apps Jobs (one image: blokkur)</text>
+    <rect x="290" y="60" width="170" height="48"/><text x="300" y="80">feeds</text><text class="m" x="300" y="98">hourly · marks rows dirty</text>
+    <rect x="490" y="60" width="165" height="48"/><text x="500" y="80">daily</text><text class="m" x="500" y="98">03:00 · repos, downloads, advisories</text>
+    <rect x="290" y="130" width="170" height="48"/><text x="300" y="150">changed</text><text class="m" x="300" y="168">05:00 · one job per registry</text>
+    <rect x="490" y="130" width="165" height="48"/><text x="500" y="150">weekly</text><text class="m" x="500" y="168">Sun · scorecard, labels, top-N</text>
+    <rect x="390" y="210" width="170" height="48"/><text x="400" y="230">score</text><text class="m" x="400" y="248">07:00 · rescore + assign_scores</text>
+    <text class="m" x="285" y="300">Key Vault for secrets · logs to Blob Storage</text>
+
+    <rect class="db" x="720" y="120" width="160" height="90"/>
+    <text x="735" y="145">Supabase</text>
+    <text class="m" x="735" y="168">packages, mcp_servers</text>
+    <text class="m" x="735" y="186">feed_cursor</text>
+    <text class="m" x="735" y="204">dirty, *_at columns</text>
+
+    <rect x="720" y="260" width="160" height="60"/>
+    <text x="735" y="285">API + website</text>
+    <text class="m" x="735" y="305">read only</text>
+
+    <line x1="220" y1="90" x2="288" y2="84"/>
+    <line x1="460" y1="84" x2="718" y2="140"/>
+    <line x1="655" y1="84" x2="718" y2="150"/>
+    <line x1="460" y1="154" x2="718" y2="165"/>
+    <line x1="655" y1="154" x2="718" y2="175"/>
+    <line x1="560" y1="234" x2="718" y2="195"/>
+    <line x1="800" y1="210" x2="800" y2="258"/>
+    <text class="m" x="290" y="370">Jobs read and write Supabase directly with the service key. No queue: the dirty flag is the queue.</text>
+    <text class="m" x="290" y="390">Jobs are idempotent and resumable: each writes its *_at timestamp per row, and a rerun skips fresh rows.</text>
+  </svg>
+
+  <h2>Jobs</h2>
+  <div class="grid">
+    <div class="card"><h3>feeds</h3><div class="when">hourly · ~1 min</div>
+      <ul><li>Read npm <code>_changes</code> since the stored seq, PyPI changelog since the stored serial, and the crates index (later registries).</li><li>For tracked rows that changed: set <code>dirty = true</code>.</li><li>Store the new cursor in <code>feed_cursor</code>.</li></ul></div>
+    <div class="card"><h3>daily</h3><div class="when">03:00 · 3 parallel jobs</div>
+      <ul><li><b>repos:</b> GitHub GraphQL, 100 repos per query (~250 queries): last commit, stars, issues, contributors.</li><li><b>downloads:</b> npm bulk endpoint; PyPI via pypistats (no bulk; verify the rate first); MCP via package downloads.</li><li><b>advisories:</b> osv.dev <code>querybatch</code> for vulnerabilities.</li></ul></div>
+    <div class="card"><h3>changed</h3><div class="when">05:00 · one job per registry</div>
+      <ul><li>Only rows with <code>dirty = true</code>: versions, metadata, dependencies, deps.dev data.</li><li>Clears <code>dirty</code> and sets <code>changed_at</code>.</li><li>New registries (plan 04) are one more replica each.</li></ul></div>
+    <div class="card"><h3>weekly</h3><div class="when">Sunday · ~hours</div>
+      <ul><li>Scorecard (it is recomputed weekly upstream).</li><li>Relabel rows whose <code>labels_hash</code> changed (Anthropic Batches, budget guard).</li><li>Rebuild the top-N lists, add new entrants and mark them dirty. Cache the MCP Registry listing.</li></ul></div>
+    <div class="card"><h3>score</h3><div class="when">07:00 daily · ~1 min</div>
+      <ul><li><code>rescore --all</code> from stored data (no API calls).</li><li><code>assign_scores()</code>: per-list relative score and tier (plan 32).</li></ul></div>
+  </div>
+
+  <h2>Signals by cadence</h2>
+  <table>
+    <tr><th>Signal</th><th>Cadence</th><th>Source</th><th>Bulk?</th></tr>
+    <tr><td>Last commit, stars, issues, contributors</td><td>daily</td><td>GitHub GraphQL</td><td>100 per query</td></tr>
+    <tr><td>Downloads (npm)</td><td>daily</td><td>npm downloads API</td><td>yes, unscoped; scoped one at a time</td></tr>
+    <tr><td>Downloads (PyPI)</td><td>daily</td><td>pypistats</td><td>no, check the rate</td></tr>
+    <tr><td>Vulnerabilities</td><td>daily</td><td>osv.dev</td><td>querybatch</td></tr>
+    <tr><td>Versions, metadata, dependencies</td><td>on change</td><td>registry APIs, deps.dev</td><td>no, but only for changed rows</td></tr>
+    <tr><td>Scorecard</td><td>weekly</td><td>deps.dev</td><td>no</td></tr>
+    <tr><td>Labels</td><td>weekly, changed rows only</td><td>Anthropic Batches</td><td>yes</td></tr>
+    <tr><td>Top-N membership</td><td>weekly</td><td>ecosyste.ms, top-pypi, MCP Registry</td><td>yes</td></tr>
+  </table>
+
+  <h2>Azure pieces</h2>
+  <table>
+    <tr><th>Piece</th><th>Use</th><th>Cost (estimate)</th></tr>
+    <tr><td>Container Apps Jobs (consumption)</td><td>scheduled cron jobs, billed per second</td><td>likely within the monthly free grant</td></tr>
+    <tr><td>Container registry</td><td>the blokkur image (or GitHub Container Registry, free)</td><td>~€5/month for Basic ACR, €0 with GHCR</td></tr>
+    <tr><td>Key Vault</td><td>GitHub, Anthropic and Supabase keys</td><td>cents</td></tr>
+    <tr><td>Blob Storage</td><td>progress logs, cached MCP Registry listing</td><td>cents</td></tr>
+    <tr><td>Log Analytics</td><td>skipped: logs go to Blob to save cost</td><td>€0</td></tr>
+  </table>
+
+  <h2>Code changes</h2>
+  <ol>
+    <li>Split <code>sync</code> into <code>blokkur refresh --signal repos|downloads|advisories</code>, <code>blokkur refresh --changed --registry X</code>, <code>blokkur feeds</code> and <code>blokkur weekly</code>; <code>nightly</code> (plan 30) becomes a local wrapper that runs them in order.</li>
+    <li>A migration: <code>feed_cursor</code> table, <code>dirty</code>, <code>daily_at</code>, <code>changed_at</code> and <code>weekly_at</code> columns.</li>
+    <li>A Dockerfile, a Bicep file for the jobs and Key Vault, and a GitHub Action that builds and pushes the image on merge.</li>
+    <li>Progress logs through <code>core/progress.py</code>, written to Blob.</li>
+  </ol>
+
+  <h2>Limits and risks</h2>
+  <ul>
+    <li>GitHub's 5k requests per hour per token is shared by every job: GraphQL batching keeps the daily repo pass at a few hundred points.</li>
+    <li>pypistats has no bulk endpoint: if 10k daily calls are too many, move PyPI downloads to weekly or use the BigQuery dataset.</li>
+    <li>deps.dev and osv have no published hard limits: keep the shared rate limiter in <code>core/</code>.</li>
+    <li>Jobs must not overlap on the same rows: fixed times, plus the per-row <code>*_at</code> timestamps.</li>
+  </ul>
+</main>
+</body>
+</html>

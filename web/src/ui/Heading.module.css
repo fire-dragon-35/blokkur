@@ -1,0 +1,27 @@
+.heading {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  line-height: var(--heading-line);
+  letter-spacing: var(--heading-tracking);
+  color: var(--color-foreground);
+  text-wrap: balance;
+}
+.ldisplay {
+  font-size: var(--heading-display);
+  line-height: var(--heading-display-line);
+}
+.l1 {
+  font-size: var(--heading-1);
+}
+.l2 {
+  font-size: var(--heading-2);
+}
+.l3 {
+  font-size: var(--heading-3);
+}
+@media (min-width: 768px) {
+  .ldisplay {
+    font-size: var(--heading-display-lg);
+  }
+}

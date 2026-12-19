@@ -1,0 +1,101 @@
+.terminal {
+  font-family: var(--font-mono, monospace);
+}
+.line,
+.reply,
+.yours {
+  display: grid;
+  grid-template-columns: 10ch minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+.reply {
+  animation: fade 120ms ease-out 0.7s both;
+}
+.yours {
+  animation: fade 120ms ease-out 2.1s both;
+}
+.hits {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--space-item);
+  align-items: center;
+  animation: fade 120ms ease-out both;
+}
+.stage {
+  display: grid;
+}
+.scene,
+.ghost {
+  grid-area: 1 / 1;
+}
+.ghost {
+  visibility: hidden;
+}
+.ghost * {
+  animation: none !important;
+}
+.hit:nth-child(1) {
+  animation-delay: 1.3s;
+}
+.hit:nth-child(2) {
+  animation-delay: 1.42s;
+}
+.hit:nth-child(3) {
+  animation-delay: 1.54s;
+}
+.hit:nth-child(4) {
+  animation-delay: 1.66s;
+}
+.hit:nth-child(5) {
+  animation-delay: 1.78s;
+}
+.hit:nth-child(6) {
+  animation-delay: 1.9s;
+}
+.hit:nth-child(7) {
+  animation-delay: 2.02s;
+}
+.hit:nth-child(8) {
+  animation-delay: 2.14s;
+}
+.hit:nth-child(9) {
+  animation-delay: 2.26s;
+}
+.hit:nth-child(10) {
+  animation-delay: 2.38s;
+}
+.dot {
+  width: var(--space-line);
+  height: var(--space-line);
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.dot[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reply,
+  .yours,
+  .hit {
+    animation: none;
+  }
+}
+.icon {
+  display: inline-block;
+  margin-right: var(--space-hair);
+  vertical-align: -0.1em;
+}

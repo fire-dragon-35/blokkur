@@ -1,12 +1,12 @@
-import '@frame/core/styles.css';
-import './tokens.css';
+import '@fontsource/cinzel/latin-500.css';
+import './ui/tokens.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
-import { connect } from './data/client';
+import { connectBlocks } from './data/blocks-repository';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App blocks={connect()} />
+    <App blocks={connectBlocks()} />
   </StrictMode>,
 );

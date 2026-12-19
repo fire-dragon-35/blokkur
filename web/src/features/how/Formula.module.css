@@ -1,0 +1,11 @@
+.block {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.math {
+  font-size: 1rem;
+  math-style: normal;
+}
+.symbol {
+  font-size: 1em;
+}

@@ -1,14 +1,9 @@
 export const DASH = '—';
 
-export type Tier = 1 | 2 | 3 | 4 | 5 | 6;
+export type Tier = 1 | 2 | 3 | 4 | 5;
 
-export function tier(score: number): Tier {
-  if (score >= 90) return 6;
-  if (score >= 85) return 5;
-  if (score >= 80) return 4;
-  if (score >= 70) return 3;
-  if (score >= 60) return 2;
-  return 1;
+export function tier(value: number | null | undefined): Tier {
+  return value === 2 || value === 3 || value === 4 || value === 5 ? value : 1;
 }
 
 export function count(n: number | null | undefined): string {
@@ -22,7 +17,7 @@ export function count(n: number | null | undefined): string {
 }
 
 export function score(n: number | null | undefined): string {
-  return n === null || n === undefined ? DASH : String(Math.round(n));
+  return n === null || n === undefined ? DASH : String(Math.floor(n));
 }
 
 export function decimal(n: number | null | undefined): string {
@@ -33,8 +28,10 @@ export function percent(ratio: number | null | undefined): string {
   return ratio === null || ratio === undefined ? DASH : `${(ratio * 100).toFixed(2)}%`;
 }
 
-export function yesNo(value: boolean | null | undefined): string {
-  return value === null || value === undefined ? DASH : value ? 'Yes' : 'No';
+export function change(ratio: number | null | undefined): string {
+  if (ratio === null || ratio === undefined) return DASH;
+  const value = `${Math.abs(ratio * 100).toFixed(2)}%`;
+  return ratio > 0 ? `▲ ${value}` : ratio < 0 ? `▼ ${value}` : value;
 }
 
 export function text(value: string | null | undefined): string {

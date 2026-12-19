@@ -1,12 +1,12 @@
-import { Stack } from '@frame/core';
-import { Text } from '@frame/ui';
+import { Stack, Text } from '../ui';
+import styles from './Brand.module.css';
 import { Cube } from './Cube';
 
 export function Brand() {
   return (
-    <Stack as="span" direction="row" gap={2} align="center">
+    <Stack as="span" direction="row" gap="line" align="center">
       <Cube size={20} />
-      <Text size="md" weight="medium">
+      <Text size="md" weight="medium" className={styles.name}>
         blokkur
       </Text>
     </Stack>

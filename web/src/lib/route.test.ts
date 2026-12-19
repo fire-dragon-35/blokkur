@@ -1,23 +1,25 @@
-import { describe, expect, it } from 'vitest';
-import { packageHref, parseRoute, serverHref } from './route';
+import { expect, it } from 'vitest';
+import { pageHref, parseRoute } from './route';
 
-describe('routes', () => {
-  it('parses every page', () => {
-    expect(parseRoute('')).toEqual({ page: 'packages' });
-    expect(parseRoute('#/')).toEqual({ page: 'packages' });
-    expect(parseRoute('#/mcp')).toEqual({ page: 'servers' });
-    expect(parseRoute('#/nope/here')).toEqual({ page: 'missing' });
-  });
+it('has a landing page, two lists, and anything else is the landing page', () => {
+  expect(parseRoute('')).toEqual({ page: 'home', number: 1 });
+  expect(parseRoute('#/')).toEqual({ page: 'home', number: 1 });
+  expect(parseRoute('#/packages')).toEqual({ page: 'packages', number: 1 });
+  expect(parseRoute('#/mcp')).toEqual({ page: 'servers', number: 1 });
+  expect(parseRoute('#/mcp/')).toEqual({ page: 'servers', number: 1 });
+  expect(parseRoute('#/how')).toEqual({ page: 'how', number: 1 });
+  expect(parseRoute('#/integrate')).toEqual({ page: 'home', number: 1 });
+  expect(parseRoute('#/nothing')).toEqual({ page: 'home', number: 1 });
+});
 
-  it('round-trips names with slashes and scopes', () => {
-    expect(parseRoute(serverHref('io.github.upstash/context7'))).toEqual({
-      page: 'server',
-      name: 'io.github.upstash/context7',
-    });
-    expect(parseRoute(packageHref('npm', '@supabase/supabase-js'))).toEqual({
-      page: 'package',
-      registry: 'npm',
-      name: '@supabase/supabase-js',
-    });
-  });
+it('keeps the page number in the hash', () => {
+  expect(parseRoute('#/packages?page=3')).toEqual({ page: 'packages', number: 3 });
+  expect(parseRoute('#/mcp?page=2')).toEqual({ page: 'servers', number: 2 });
+  expect(parseRoute('#/packages?page=zero')).toEqual({ page: 'packages', number: 1 });
+  expect(pageHref({ page: 'servers', number: 1 }, 4)).toBe('#/mcp?page=4');
+  expect(pageHref({ page: 'packages', number: 4 }, 1)).toBe('#/packages');
+});
+
+it('sends an old #/?page=3 link to the package list', () => {
+  expect(parseRoute('#/?page=3')).toEqual({ page: 'packages', number: 3 });
 });

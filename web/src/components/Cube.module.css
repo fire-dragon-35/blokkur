@@ -22,8 +22,7 @@
 .t2,
 .t3,
 .t4,
-.t5,
-.t6 {
+.t5 {
   fill: currentColor;
   stroke: currentColor;
 }
@@ -31,8 +30,7 @@
 .t2 .top,
 .t3 .top,
 .t4 .top,
-.t5 .top,
-.t6 .top {
+.t5 .top {
   fill-opacity: 0.45;
   stroke-opacity: 0.45;
 }
@@ -40,8 +38,7 @@
 .t2 .right,
 .t3 .right,
 .t4 .right,
-.t5 .right,
-.t6 .right {
+.t5 .right {
   fill-opacity: 0.7;
   stroke-opacity: 0.7;
 }
@@ -59,7 +56,4 @@
 }
 .t5 {
   color: var(--tier-5);
-}
-.t6 {
-  color: var(--tier-6);
 }

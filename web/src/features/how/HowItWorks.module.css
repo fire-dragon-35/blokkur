@@ -1,0 +1,12 @@
+.where {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: var(--space-group);
+  row-gap: var(--space-hair);
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-foreground-secondary);
+}
+.where dd {
+  margin: 0;
+}

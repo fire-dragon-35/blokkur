@@ -1,71 +1,87 @@
-import { AppShell, Container } from '@frame/core';
-import { Footer, Navbar } from '@frame/site';
-import { ThemeProvider } from '@frame/themes';
+import { lazy, Suspense } from 'react';
+import { AppShell, Container, Footer, Navbar, Stack, Theme } from './ui';
 import { Brand } from './components/Brand';
-import type { Blocks } from './data/client';
-import { NotFound, PackageDetailPage, ServerDetailPage } from './features/detail/DetailPages';
-import { ServersPage } from './features/mcp/ServersPage';
-import { PackagesPage } from './features/packages/PackagesPage';
-import { packagesHref, serversHref, useRoute, type Route } from './lib/route';
-import { blokkurTheme } from './theme';
+import { ExternalLink } from './components/ExternalLink';
+import type { BlocksRepository } from './data/blocks-contract';
+import { Landing } from './features/landing/Landing';
+import {
+  homeHref,
+  howHref,
+  packagesHref,
+  serversHref,
+  sourcesHref,
+  termsHref,
+  useRoute,
+} from './lib/route';
 
-function Screen({ route, blocks }: { route: Route; blocks: Blocks }) {
-  switch (route.page) {
-    case 'packages':
-      return <PackagesPage blocks={blocks} />;
-    case 'servers':
-      return <ServersPage blocks={blocks} />;
-    case 'package':
-      return <PackageDetailPage blocks={blocks} registry={route.registry} name={route.name} />;
-    case 'server':
-      return <ServerDetailPage blocks={blocks} name={route.name} />;
-    default:
-      return <NotFound what="page" />;
-  }
-}
+const ServersPage = lazy(() =>
+  import('./features/mcp/ServersPage').then((m) => ({ default: m.ServersPage })),
+);
+const PackagesPage = lazy(() =>
+  import('./features/packages/PackagesPage').then((m) => ({ default: m.PackagesPage })),
+);
+const HowItWorks = lazy(() =>
+  import('./features/how/HowItWorks').then((m) => ({ default: m.HowItWorks })),
+);
+const SourcesPage = lazy(() =>
+  import('./features/sources/SourcesPage').then((m) => ({ default: m.SourcesPage })),
+);
+const TermsPage = lazy(() =>
+  import('./features/terms/TermsPage').then((m) => ({ default: m.TermsPage })),
+);
 
-export function App({ blocks }: { blocks: Blocks }) {
+export function App({ blocks }: { blocks: BlocksRepository }) {
   const route = useRoute();
-  const onServers = route.page === 'servers' || route.page === 'server';
+  const onServers = route.page === 'servers';
   return (
-    <ThemeProvider theme={blokkurTheme} mode="dark">
+    <Theme mode="dark">
       <AppShell
         navigation={
           <Navbar
             brand={<Brand />}
             brandLabel="blokkur, home"
-            brandHref={packagesHref}
-            size="wide"
+            brandHref={homeHref}
             links={[
-              { label: 'Packages', href: packagesHref, current: !onServers },
+              { label: 'Packages', href: packagesHref, current: route.page === 'packages' },
               { label: 'MCP servers', href: serversHref, current: onServers },
+              { label: 'How it works', href: howHref, current: route.page === 'how' },
             ]}
           />
         }
         footer={
-          <Footer
-            brand={<Brand />}
-            tagline="Reusable building blocks, ranked by real-world signals."
-            size="wide"
-            columns={[
-              {
-                title: 'Data',
-                links: [
-                  { label: 'Glama', href: 'https://glama.ai' },
-                  { label: 'MCP Registry', href: 'https://registry.modelcontextprotocol.io' },
-                  { label: 'deps.dev', href: 'https://deps.dev' },
-                  { label: 'pypistats', href: 'https://pypistats.org' },
-                ],
-              },
-            ]}
-            legal="MCP server data from Glama, under its API Data License."
-          />
+          <Footer brand={<Brand />}>
+            <Stack as="span" gap="line" align="center">
+              <Stack as="span" direction="row" gap="item" wrap justify="center">
+                <a href={packagesHref}>Packages</a>
+                <a href={serversHref}>MCP servers</a>
+                <a href={howHref}>How it works</a>
+                <a href={sourcesHref}>Sources</a>
+                <a href={termsHref}>Terms</a>
+                <ExternalLink href="https://github.com/fire-dragon-35/blokkur">GitHub</ExternalLink>
+              </Stack>
+              <span>© 2026 blokkur</span>
+            </Stack>
+          </Footer>
         }
       >
-        <Container size="wide">
-          <Screen route={route} blocks={blocks} />
+        <Container>
+          <Suspense fallback={null}>
+            {route.page === 'home' ? (
+              <Landing blocks={blocks} />
+            ) : route.page === 'how' ? (
+              <HowItWorks />
+            ) : route.page === 'sources' ? (
+              <SourcesPage />
+            ) : route.page === 'terms' ? (
+              <TermsPage />
+            ) : onServers ? (
+              <ServersPage blocks={blocks} route={route} />
+            ) : (
+              <PackagesPage blocks={blocks} route={route} />
+            )}
+          </Suspense>
         </Container>
       </AppShell>
-    </ThemeProvider>
+    </Theme>
   );
 }
